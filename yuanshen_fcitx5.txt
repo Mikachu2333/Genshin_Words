@@ -14348,11 +14348,6 @@
 前所未闻的奇妙比赛	qian'suo'wei'wen'de'qi'miao'bi'sai	100
 浅滩防线	qian'tan'fang'xian	100
 钱汤馒头	qian'tang'man'tou	100
-茜特菈莉	qian'te'la'li	100
-茜特菈莉	xi'te'la'li	100
-茜特菈莉	xi'te'la'li	100
-茜特菈莉赠送的手帕	qian'te'la'li'zeng'song'de'shou'pa	100
-茜特菈莉赠送的手帕	xi'te'la'li'zeng'song'de'shou'pa	100
 前田	qian'tian	100
 前庭净念池	qian'ting'jing'nian'chi	100
 钱途闪闪	qian'tu'shan'shan	100
@@ -20840,7 +20835,10 @@
 希塔塔	xi'ta'ta	100
 希忒	xi'tei	100
 希忒	xi'tui	100
+茜特菈莉	xi'te'la'li	100
+茜特菈莉	xi'te'la'li	100
 茜特菈琳	xi'te'la'lin	100
+茜特菈莉赠送的手帕	xi'te'la'li'zeng'song'de'shou'pa	100
 希特罗夫	xi'te'luo'fu	100
 西廷	xi'ting	100
 喜提鱼缸	xi'ti'yu'gang	100
