@@ -54,18 +54,40 @@ impl CharacterReadings {
     }
 }
 
+#[derive(Debug, Default)]
+struct DeniedReadings(BTreeMap<char, Vec<String>>);
+
+impl DeniedReadings {
+    fn allows(&self, character: char, reading: &str) -> bool {
+        self.0
+            .get(&character)
+            .is_none_or(|denied| !denied.iter().any(|value| value == reading))
+    }
+
+    fn denied(&self, character: char) -> Option<&[String]> {
+        self.0.get(&character).map(Vec::as_slice)
+    }
+
+    fn contains_key(&self, character: char) -> bool {
+        self.0.contains_key(&character)
+    }
+
+    fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+enum BlacklistReadings {
+    Single(String),
+    Multiple(Vec<String>),
+}
+
 #[derive(Debug, Default, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 struct Blacklist {
-    characters: BTreeMap<char, String>,
-}
-
-impl Blacklist {
-    fn allows(&self, character: char, reading: &str) -> bool {
-        self.characters
-            .get(&character)
-            .is_none_or(|denied| denied != reading)
-    }
+    characters: BTreeMap<char, BlacklistReadings>,
 }
 
 #[derive(Clone, Copy)]
@@ -90,7 +112,7 @@ struct WordOverride<'a> {
 pub(crate) struct ReadingPolicy {
     character_whitelist: BTreeMap<char, CharacterReadings>,
     word_whitelist: Vec<WordRule>,
-    blacklist: Blacklist,
+    blacklist: DeniedReadings,
     weights: HashMap<char, Vec<WeightedReading>>,
     cache: HashMap<char, Option<Vec<&'static str>>>,
     minimum_percent: f64,
@@ -114,6 +136,20 @@ impl ReadingPolicy {
             ));
         }
         validate_rules(&mut rules)?;
+        let blacklist = DeniedReadings(
+            rules
+                .blacklist
+                .characters
+                .into_iter()
+                .map(|(character, readings)| {
+                    let denied: Vec<String> = match readings {
+                        BlacklistReadings::Single(reading) => vec![reading],
+                        BlacklistReadings::Multiple(readings) => readings,
+                    };
+                    (character, denied)
+                })
+                .collect(),
+        );
         let mut word_whitelist: Vec<_> = rules
             .whitelist
             .words
@@ -133,7 +169,7 @@ impl ReadingPolicy {
         Ok(Self {
             character_whitelist: rules.whitelist.characters,
             word_whitelist,
-            blacklist: rules.blacklist,
+            blacklist,
             weights: parse_weights()?,
             cache: HashMap::new(),
             minimum_percent,
@@ -178,12 +214,20 @@ impl ReadingPolicy {
                 .and_then(Option::as_ref)
                 .ok_or_else(|| {
                     invalid_data(format!(
-                        "line {line_number}: unsupported character {character:?} at character {}",
+                        "line {line_number}: unsupported character {character:?} at character {} in {word:?}; the character is missing from the bundled reading weights",
                         index + 1
                     ))
                 })?;
             if readings.is_empty() {
-                return Err(no_permitted_reading(word, character, index, line_number));
+                let denied = self
+                    .blacklist
+                    .denied(character)
+                    .map(|readings| readings.join(", "))
+                    .unwrap_or_default();
+                return Err(invalid_data(format!(
+                    "line {line_number}: blacklist leaves no permitted reading for {character:?} at character {} in {word:?}; denied readings: [{denied}]; add a whitelist rule to keep a permitted reading",
+                    index + 1
+                )));
             }
             result.push(readings.clone());
         }
@@ -204,7 +248,7 @@ impl ReadingPolicy {
         }
         if self.character_whitelist.is_empty()
             && self.word_whitelist.is_empty()
-            && self.blacklist.characters.is_empty()
+            && self.blacklist.is_empty()
         {
             return Ok(None);
         }
@@ -212,7 +256,7 @@ impl ReadingPolicy {
         let affected = overrides.iter().any(Option::is_some)
             || characters
                 .iter()
-                .any(|character| self.blacklist.characters.contains_key(character));
+                .any(|character| self.blacklist.contains_key(*character));
         if !affected {
             return Ok(None);
         }
@@ -229,7 +273,16 @@ impl ReadingPolicy {
             } else if self.blacklist.allows(character, syllables[index]) {
                 result.push(vec![syllables[index]]);
             } else {
-                return Err(no_permitted_reading(word, character, index, line_number));
+                let denied = self
+                    .blacklist
+                    .denied(character)
+                    .map(|readings| readings.join(", "))
+                    .unwrap_or_default();
+                return Err(invalid_data(format!(
+                    "line {line_number}: blacklist denies the manual reading {:?} for {character:?} at character {} in {word:?}; denied readings: [{denied}]; add a whitelist rule to keep this reading",
+                    syllables[index],
+                    index + 1
+                )));
             }
         }
         Ok(Some(result))
@@ -294,22 +347,10 @@ impl ReadingPolicy {
     }
 }
 
-fn no_permitted_reading(
-    word: &str,
-    character: char,
-    index: usize,
-    line_number: usize,
-) -> io::Error {
-    invalid_data(format!(
-        "line {line_number}: blacklist leaves no permitted reading for {character:?} at character {} in {word:?}",
-        index + 1
-    ))
-}
-
 fn common_readings(
     character: char,
     weights: &HashMap<char, Vec<WeightedReading>>,
-    blacklist: &Blacklist,
+    blacklist: &DeniedReadings,
     minimum_percent: f64,
 ) -> Option<Vec<&'static str>> {
     if let Some(weighted) = weights.get(&character) {
@@ -406,8 +447,29 @@ fn validate_rules(rules: &mut Rules) -> io::Result<()> {
             validate_reading(reading, &format!("whitelist.words.{word}.{character}"))?;
         }
     }
-    for (character, reading) in &rules.blacklist.characters {
-        validate_reading(reading, &format!("blacklist.characters.{character}"))?;
+    for (character, readings) in &rules.blacklist.characters {
+        let denied: &[String] = match readings {
+            BlacklistReadings::Single(reading) => std::slice::from_ref(reading),
+            BlacklistReadings::Multiple(readings) => readings,
+        };
+        if denied.is_empty() {
+            return Err(invalid_data(format!(
+                "blacklist.characters.{character}: at least one reading must be denied"
+            )));
+        }
+        for reading in denied {
+            validate_reading(reading, &format!("blacklist.characters.{character}"))?;
+        }
+        if denied.len() > 1 && !rules.whitelist.characters.contains_key(character) {
+            return Err(invalid_data(format!(
+                "blacklist.characters.{character}: denying multiple readings {} requires whitelist.characters.{character} to define the permitted readings",
+                denied
+                    .iter()
+                    .map(|reading| format!("{reading:?}"))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            )));
+        }
     }
     Ok(())
 }
@@ -548,13 +610,21 @@ mod tests {
     #[test]
     fn rejects_empty_results_instead_of_restoring_blacklisted_readings() {
         let mut policy = policy(r#"{"blacklist":{"characters":{"甲":"jia"}}}"#);
-        assert!(
-            policy
-                .readings_for_word("甲", 9)
-                .unwrap_err()
-                .to_string()
-                .contains("line 9: blacklist leaves no permitted reading")
+        let error = policy.readings_for_word("甲", 9).unwrap_err();
+        assert!(error.to_string().contains("line 9: blacklist leaves no permitted reading for '甲' at character 1 in \"甲\"; denied readings: [jia]; add a whitelist rule"));
+    }
+
+    #[test]
+    fn list_blacklist_bans_multiple_readings_and_requires_a_whitelist() {
+        let without_whitelist = r#"{"blacklist":{"characters":{"忒":["tui","tei"]}}}"#;
+        assert!(ReadingPolicy::from_json(without_whitelist).is_err());
+        let mut policy = policy(
+            r#"{
+                "whitelist":{"characters":{"忒":"te"}},
+                "blacklist":{"characters":{"忒":["tui","tei"]}}
+            }"#,
         );
+        assert_eq!(policy.readings_for_word("忒", 1).unwrap(), vec![vec!["te"]]);
     }
 
     #[test]
@@ -599,7 +669,7 @@ mod tests {
             r#"{"blacklist":{"character":{"阿": "e"}}}"#,
             r#"{"whitelist":{"characters":{"阿房": "a"}}}"#,
             r#"{"blacklist":{"only":{"阿":"a"}}}"#,
-            r#"{"blacklist":{"characters":{"地":["di"]}}}"#,
+            r#"{"blacklist":{"characters":{"地":[]}}}"#,
             r#"{"blacklist":{"characters":{"地":""}}}"#,
             r#"{"blacklist":{"characters":{"地":"DI"}}}"#,
             r#"{"whitelist":{"words":{"包扎":{"扎":["za"]}}}}"#,
@@ -648,11 +718,11 @@ mod tests {
             ],
         )]);
         assert_eq!(
-            common_readings('甲', &weights, &Blacklist::default(), 0.1).unwrap(),
+            common_readings('甲', &weights, &DeniedReadings::default(), 0.1).unwrap(),
             ["jia", "ga"]
         );
         assert_eq!(
-            common_readings('甲', &weights, &Blacklist::default(), 0.10001).unwrap(),
+            common_readings('甲', &weights, &DeniedReadings::default(), 0.10001).unwrap(),
             ["jia"]
         );
     }

@@ -33,10 +33,31 @@ fn main() -> ExitCode {
     match run(env::args_os()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("Error: {error}");
+            report_error(error.as_ref());
+            wait_for_enter();
             ExitCode::FAILURE
         }
     }
+}
+
+fn report_error(error: &dyn Error) {
+    eprintln!("Error: {error}");
+    let mut source = error.source();
+    while let Some(cause) = source {
+        eprintln!("  Caused by: {cause}");
+        source = cause.source();
+    }
+    eprintln!();
+    eprint!("An error occurred; press Enter to exit...");
+    let _ = io::stderr().flush();
+}
+
+// Keep the console window open on failure so the reason stays readable. A
+// non-interactive stdin (pipe, closed handle) reaches EOF immediately and the
+// program exits without waiting.
+fn wait_for_enter() {
+    let mut line = String::new();
+    let _ = io::stdin().read_line(&mut line);
 }
 
 fn run(args: impl IntoIterator<Item = OsString>) -> AppResult<()> {
@@ -567,7 +588,9 @@ mod tests {
     fn manual_entries_follow_blacklist_and_require_aligned_syllables_for_overrides() {
         let blacklist = r#"{"blacklist":{"characters":{"着": "zhuo"}}}"#;
         let error = convert_text_with_rules("---\n...\n着\tzhuo\t100\n", blacklist).unwrap_err();
-        assert!(error.to_string().contains("no permitted reading"));
+        assert!(error
+            .to_string()
+            .contains("denies the manual reading \"zhuo\" for '着' at character 1 in \"着\"; denied readings: [zhuo]; add a whitelist rule"));
         assert_eq!(
             convert_text_with_rules("---\n...\n着\tzhe\t200\n", blacklist).unwrap(),
             "着\tzhe\t200\n"

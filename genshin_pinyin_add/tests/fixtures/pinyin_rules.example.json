@@ -1,7 +1,8 @@
 {
   "whitelist": {
     "characters": {
-      "莘": ["xin", "shen"]
+      "莘": ["xin", "shen"],
+      "忒": "te"
     },
     "words": {
       "若陀": {"若": "re"},
@@ -9,6 +10,11 @@
     }
   },
   "blacklist": {
-    "characters": {"着": "zhuo", "阿": "e", "房": "pang"}
+    "characters": {
+      "着": "zhuo",
+      "阿": "e",
+      "房": "pang",
+      "忒": ["tui", "tei"]
+    }
   }
 }
