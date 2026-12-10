@@ -30,6 +30,7 @@ const MAX_OUTPUT_BYTES: usize = 512 * 1024 * 1024;
 type AppResult<T> = Result<T, Box<dyn Error>>;
 
 fn main() -> ExitCode {
+    println!("Version: {}", env!("CARGO_PKG_VERSION"));
     match run(env::args_os()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
@@ -490,7 +491,7 @@ mod tests {
                 .unwrap();
         let mut output = Vec::new();
         convert(
-            Cursor::new("---\n...\n莘莘\n若陀龙王\n若\n阿房宫赋\n阿房\n着\n哪\n长\n"),
+            Cursor::new("---\n...\n莘莘\n若陀龙王\n若\n阿房宫赋\n阿房\n明燃的棱状壳\n着\n哪\n长\n"),
             &mut output,
             &mut policy,
         )
@@ -510,6 +511,19 @@ mod tests {
         assert!(output.contains("哪\tna\t100\n"));
         assert!(output.contains("长\tchang\t100\n"));
         assert!(output.contains("长\tzhang\t100\n"));
+        let lengzhuangke_rows: Vec<_> = output
+            .lines()
+            .filter(|line| line.starts_with("明燃的棱状壳\t"))
+            .collect();
+        assert_eq!(
+            lengzhuangke_rows,
+            [
+                "明燃的棱状壳\tming'ran'de'leng'zhuang'ke\t100",
+                "明燃的棱状壳\tming'ran'de'leng'zhuang'qiao\t100",
+                "明燃的棱状壳\tming'ran'di'leng'zhuang'ke\t100",
+                "明燃的棱状壳\tming'ran'di'leng'zhuang'qiao\t100",
+            ]
+        );
         let shen_rows: Vec<_> = output
             .lines()
             .filter(|line| line.starts_with("莘莘\t"))

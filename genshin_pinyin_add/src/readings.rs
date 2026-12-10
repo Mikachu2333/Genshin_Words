@@ -24,7 +24,7 @@ pub(crate) struct Rules {
 #[serde(default, deny_unknown_fields)]
 struct Whitelist {
     characters: BTreeMap<char, CharacterReadings>,
-    words: BTreeMap<String, BTreeMap<char, String>>,
+    words: BTreeMap<String, BTreeMap<char, WordReadings>>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -84,6 +84,24 @@ enum BlacklistReadings {
     Multiple(Vec<String>),
 }
 
+/// A word whitelist override for one character position: either a single
+/// reading or a list providing the full reading set for that position.
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+enum WordReadings {
+    Single(String),
+    Multiple(Vec<String>),
+}
+
+impl WordReadings {
+    fn into_readings(self) -> Vec<String> {
+        match self {
+            Self::Single(reading) => vec![reading],
+            Self::Multiple(readings) => readings,
+        }
+    }
+}
+
 #[derive(Debug, Default, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 struct Blacklist {
@@ -99,7 +117,7 @@ struct WeightedReading {
 struct WordRule {
     word: String,
     characters: Vec<char>,
-    readings: BTreeMap<char, String>,
+    readings: BTreeMap<char, Vec<String>>,
 }
 
 #[derive(Clone, Copy)]
@@ -154,10 +172,13 @@ impl ReadingPolicy {
             .whitelist
             .words
             .into_iter()
-            .map(|(word, readings)| WordRule {
+            .map(|(word, mappings)| WordRule {
                 characters: word.chars().collect(),
                 word,
-                readings,
+                readings: mappings
+                    .into_iter()
+                    .map(|(character, readings)| (character, readings.into_readings()))
+                    .collect(),
             })
             .collect();
         word_whitelist.sort_unstable_by(|a, b| {
@@ -304,17 +325,16 @@ impl ReadingPolicy {
                     continue;
                 }
                 for (offset, character) in window.iter().enumerate() {
-                    let Some(reading) = rule.readings.get(character) else {
+                    let Some(readings) = rule.readings.get(character) else {
                         continue;
                     };
-                    let readings = std::slice::from_ref(reading);
                     let position = start + offset;
                     if let Some(previous) = overrides[position] {
                         if previous.specificity > rule.characters.len() {
                             continue;
                         }
                         if previous.specificity == rule.characters.len()
-                            && previous.readings != readings
+                            && previous.readings != readings.as_slice()
                         {
                             return Err(invalid_data(format!(
                                 "line {line_number}: conflicting word whitelist rules {:?} and {:?} for character {} in {word:?}",
@@ -327,7 +347,7 @@ impl ReadingPolicy {
                     overrides[position] = Some(WordOverride {
                         pattern: &rule.word,
                         specificity: rule.characters.len(),
-                        readings,
+                        readings: readings.as_slice(),
                     });
                 }
             }
@@ -438,13 +458,30 @@ fn validate_rules(rules: &mut Rules) -> io::Result<()> {
                 "word whitelist {word:?} must contain 1 to {MAX_CHARACTERS_PER_WORD} characters and at least one reading override"
             )));
         }
-        for (character, reading) in mappings {
+        for (character, readings) in mappings {
             if !word.contains(*character) {
                 return Err(invalid_data(format!(
                     "word whitelist {word:?} does not contain {character:?}"
                 )));
             }
-            validate_reading(reading, &format!("whitelist.words.{word}.{character}"))?;
+            let readings = match readings {
+                WordReadings::Single(reading) => std::slice::from_ref(reading),
+                WordReadings::Multiple(readings) => readings,
+            };
+            if readings.is_empty() {
+                return Err(invalid_data(format!(
+                    "whitelist.words.{word}.{character}: at least one reading must be provided"
+                )));
+            }
+            if readings.len() > COMMON_READINGS_PER_CHARACTER {
+                return Err(invalid_data(format!(
+                    "whitelist.words.{word}.{character}: at most {COMMON_READINGS_PER_CHARACTER} readings are allowed, got {}",
+                    readings.len()
+                )));
+            }
+            for reading in readings {
+                validate_reading(reading, &format!("whitelist.words.{word}.{character}"))?;
+            }
         }
     }
     for (character, readings) in &rules.blacklist.characters {
@@ -672,8 +709,10 @@ mod tests {
             r#"{"blacklist":{"characters":{"地":[]}}}"#,
             r#"{"blacklist":{"characters":{"地":""}}}"#,
             r#"{"blacklist":{"characters":{"地":"DI"}}}"#,
-            r#"{"whitelist":{"words":{"包扎":{"扎":["za"]}}}}"#,
-            r#"{"whitelist":{"words":{"若陀":{"若":["re","ruo"]}}}}"#,
+            r#"{"whitelist":{"words":{"包扎":{"扎":[]}}}}"#,
+            r#"{"whitelist":{"words":{"包扎":{"扎":["za","zha","sha"]}}}}"#,
+            r#"{"whitelist":{"words":{"包扎":{"扎":[""]}}}}"#,
+            r#"{"whitelist":{"words":{"包扎":{"扎":["ZA"]}}}}"#,
             r#"{"whitelist":{"words":{"包扎":{"扎":""}}}}"#,
             r#"{"whitelist":{"characters":{"阿":["a"]}}}"#,
         ] {
@@ -767,6 +806,37 @@ mod tests {
         assert_eq!(
             policy.readings_for_word("扎", 2).unwrap(),
             vec![vec!["zha"]]
+        );
+    }
+
+    #[test]
+    fn word_whitelist_list_provides_the_full_reading_set_for_the_position() {
+        let mut listed = policy(r#"{"whitelist":{"words":{"明燃的棱状壳":{"壳":["qiao","ke"]}}}}"#);
+        assert_eq!(
+            listed.readings_for_word("明燃的棱状壳", 1).unwrap(),
+            vec![
+                vec!["ming"],
+                vec!["ran"],
+                vec!["de", "di"],
+                vec!["leng"],
+                vec!["zhuang"],
+                vec!["qiao", "ke"]
+            ]
+        );
+        assert_eq!(
+            listed.readings_for_word("壳", 2).unwrap(),
+            vec![vec!["ke", "qiao"]]
+        );
+
+        let mut mixed = policy(
+            r#"{
+                "blacklist":{"characters":{"壳":"ke"}},
+                "whitelist":{"words":{"炉壳山鼬":{"壳":["qiao","ke"]}}}
+            }"#,
+        );
+        assert_eq!(
+            mixed.readings_for_word("炉壳山鼬", 1).unwrap(),
+            vec![vec!["lu"], vec!["qiao", "ke"], vec!["shan"], vec!["you"]]
         );
     }
 }
