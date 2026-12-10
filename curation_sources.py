@@ -5,7 +5,6 @@ import json
 import re
 import subprocess
 from collections import defaultdict
-from pathlib import Path
 
 from text_fields import AVATAR_TEXT_FIELDS, TEXT_FIELDS
 
@@ -34,16 +33,18 @@ NAME_FIELDS = {
     "TowerSchedule.json": ("[].BuffName",),
 }
 AVATAR_NAMES = tuple(
-    field for field in AVATAR_TEXT_FIELDS
-    if field == "Name" or field.endswith(".Name")
+    field for field in AVATAR_TEXT_FIELDS if field == "Name" or field.endswith(".Name")
 ) + (
-    "FetterInfo.Title", "FetterInfo.Native",
-    "FetterInfo.ConstellationBefore", "FetterInfo.ConstellationAfter",
+    "FetterInfo.Title",
+    "FetterInfo.Native",
+    "FetterInfo.ConstellationBefore",
+    "FetterInfo.ConstellationAfter",
 )
 
 
 def field_values(node, expression):
     """返回值及具体数组下标，方便从报告定位原始记录。"""
+
     def walk(value, tokens, location):
         if not tokens:
             if isinstance(value, str) and value.strip():
@@ -58,6 +59,7 @@ def field_values(node, expression):
                 yield from walk(item, tail, f"{location}.{key}")
         elif isinstance(value, dict) and head in value:
             yield from walk(value[head], tail, f"{location}.{head}")
+
     yield from walk(node, TOKENS.findall(expression), "$")
 
 
@@ -69,17 +71,26 @@ def plain_text(text):
 
 def name_entries(text):
     """只移除排版引号，保留「慈爱」的教导这样的完整名称。"""
-    text = plain_text(text).translate(str.maketrans("", "", "「」『』《》\"“”"))
+    text = plain_text(text).translate(str.maketrans("", "", '「」『』《》"“”'))
     return [word for word in HAN_RUN.findall(text) if word]
 
 
 def field_kind(relative, expression):
-    names = AVATAR_NAMES if relative.startswith("Avatar/") else NAME_FIELDS.get(relative, ())
+    names = (
+        AVATAR_NAMES
+        if relative.startswith("Avatar/")
+        else NAME_FIELDS.get(relative, ())
+    )
     if expression in names:
         return "name"
-    if (relative == "Achievement.json" and expression == "[].Description"
-            or relative == "Weapon.json" and expression.startswith("[].Affix.")
-            or relative.startswith("Avatar/") and expression.startswith("SkillDepot.")):
+    if (
+        relative == "Achievement.json"
+        and expression == "[].Description"
+        or relative == "Weapon.json"
+        and expression.startswith("[].Affix.")
+        or relative.startswith("Avatar/")
+        and expression.startswith("SkillDepot.")
+    ):
         return "protected_description"
     if relative.startswith("Furniture") and expression in {"[].Name", "[].Name2"}:
         return "furniture"
@@ -102,8 +113,15 @@ def metadata_records(metadata):
                     kind = field_kind(relative, expression)
                     # Material 也含摆设图纸，不能通过另一张表把家具重新保护起来。
                     if relative == "Material.json" and kind == "name":
-                        index = int(re.match(r"\$\[(\d+)\]", location)[1])
-                        if data[index].get("TypeDescription") in {"摆设图纸", "摆设套装图纸"}:
+                        temp = re.match(r"\$\[(\d+)\]", location)
+                        if temp != None:
+                            index = int(temp[1])
+                        else:
+                            index = 0
+                        if data[index].get("TypeDescription") in {
+                            "摆设图纸",
+                            "摆设套装图纸",
+                        }:
                             kind = "furniture"
                     yield text, kind, f"Snap.Metadata/{relative}:{location}"
 
@@ -131,14 +149,18 @@ def matches(text, trie):
 
 def build_sources(metadata, npc_sources, words, revision=None):
     if not npc_sources.is_file():
-        raise ValueError(f"缺少 NPC 来源表：{npc_sources}；请先运行 Genshin_NPC_DATA/build.py")
+        raise ValueError(
+            f"缺少 NPC 来源表：{npc_sources}；请先运行 Genshin_NPC_DATA/build.py"
+        )
     sources = defaultdict(set)
     furniture = defaultdict(set)
     trie = make_trie(words)
     corpus = []
     records = list(metadata_records(metadata))
     furniture_names = {
-        word for text, kind, _ in records if kind == "furniture"
+        word
+        for text, kind, _ in records
+        if kind == "furniture"
         for word in name_entries(text)
     }
 
@@ -185,12 +207,18 @@ def build_sources(metadata, npc_sources, words, revision=None):
     for line in npc_sources.read_text(encoding="utf-8").splitlines():
         record = json.loads(line)
         revisions.add(record["revision"])
-        consume(record["text"], record["kind"],
-                f"Genshin_NPC_DATA/{record['table']}:{record['id']}.{record['field']}")
+        consume(
+            record["text"],
+            record["kind"],
+            f"Genshin_NPC_DATA/{record['table']}:{record['id']}.{record['field']}",
+        )
     if revision is None:
         revision = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=metadata,
-            capture_output=True, check=True, text=True,
+            ["git", "rev-parse", "HEAD"],
+            cwd=metadata,
+            capture_output=True,
+            check=True,
+            text=True,
         ).stdout.strip()
     return {
         "metadata_revision": revision,
@@ -204,18 +232,30 @@ def build_sources(metadata, npc_sources, words, revision=None):
 def write_sources(path, sources):
     """每个词一行，最多存三条定位证据，避免高频词重复引用撑大版本差异。"""
     path.parent.mkdir(parents=True, exist_ok=True)
-    metadata = {key: value for key, value in sources.items() if key not in {"terms", "furniture"}}
-    chunks = ["{\n" + ",\n".join(
-        "  " + json.dumps(key) + ": " + json.dumps(value, ensure_ascii=False)
-        for key, value in metadata.items()
-    )]
+    metadata = {
+        key: value
+        for key, value in sources.items()
+        if key not in {"terms", "furniture"}
+    }
+    chunks = [
+        "{\n"
+        + ",\n".join(
+            "  " + json.dumps(key) + ": " + json.dumps(value, ensure_ascii=False)
+            for key, value in metadata.items()
+        )
+    ]
     for category in ("terms", "furniture"):
         separator = ",\n" if metadata or category == "furniture" else ""
         chunks.append(f'{separator}  "{category}": {{\n')
-        chunks.append(",\n".join(
-            "    " + json.dumps(word, ensure_ascii=False) + ": " + json.dumps(refs[:3], ensure_ascii=False)
-            for word, refs in sorted(sources.get(category, {}).items())
-        ))
+        chunks.append(
+            ",\n".join(
+                "    "
+                + json.dumps(word, ensure_ascii=False)
+                + ": "
+                + json.dumps(refs[:3], ensure_ascii=False)
+                for word, refs in sorted(sources.get(category, {}).items())
+            )
+        )
         chunks.append("\n  }")
     chunks.append("\n}\n")
     temporary = path.with_name(path.name + ".tmp")
