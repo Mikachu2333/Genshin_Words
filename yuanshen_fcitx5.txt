@@ -920,7 +920,6 @@
 白夜国馆藏	bai'ye'guo'guan'zang	100
 白夜皓月	bai'ye'hao'yue	100
 白夜极星	bai'ye'ji'xing	100
-白夜似梦初醒	bai'ye'shi'meng'chu'xing	100
 白夜似梦初醒	bai'ye'si'meng'chu'xing	100
 白夜洇润	bai'ye'yin'run	100
 败叶珍枝树	bai'ye'zhen'zhi'shu	100
@@ -1814,9 +1813,8 @@
 布勒凡	bu'le'fan	100
 布雷蒂拉	bu'lei'di'la	100
 布雷克	bu'lei'ke	100
-布蕾莘	bu'lei'shen	100
-布蕾莘	bu'lei'xin	100
 布蕾斯特	bu'lei'si'te	100
+布蕾莘	bu'lei'xin	100
 布勒施	bu'le'shi	100
 布利安努斯爵士	bu'li'an'nu'si'jue'shi	100
 布列松	bu'lie'song	100
@@ -2436,6 +2434,7 @@
 超重型陆巡舰	chao'zhong'xing'lu'xun'jian	100
 超导	chao'dao	100
 超导反应	chao'dao'fan'ying	100
+超导套	chao'dao'tao	100
 超大型动力协运枢纽	chao'da'xing'dong'li'xie'yun'shu'niu	100
 超定归约律	chao'ding'gui'yao'lv	100
 超定归约律	chao'ding'gui'yue'lv	100
@@ -3494,8 +3493,7 @@
 大鲸鱼跳跃	da'jing'yu'tiao'yue	100
 大久保大介	da'jiu'bao'da'jie	100
 大久保三左卫门	da'jiu'bao'san'zuo'wei'men	100
-妲卡玛忒	da'ka'ma'tei	100
-妲卡玛忒	da'ka'ma'tui	100
+妲卡玛忒	da'ka'ma'te	100
 大空幻法	da'kong'huan'fa	100
 大快朵颐的豪情	da'kuai'duo'yi'de'hao'qing	100
 大坤	da'kun	100
@@ -4417,8 +4415,7 @@
 恩里	en'li	100
 恩琳	en'lin	100
 恩内斯特	en'nei'si'te	100
-恩忒卡	en'tei'ka	100
-恩忒卡	en'tui'ka	100
+恩忒卡	en'te'ka	100
 恩铁戈	en'tie'ge	100
 恩托提亚	en'tuo'ti'ya	100
 恩肖	en'xiao	100
@@ -8840,7 +8837,6 @@
 即兴烹饪	ji'xing'peng'ren	100
 即兴烹饪模式	ji'xing'peng'ren'mo'shi	100
 极星区	ji'xing'qu	100
-吉星似火	ji'xing'shi'huo	100
 吉星似火	ji'xing'si'huo	100
 纪行同惠	ji'xing'tong'hui	100
 极星舞剧集	ji'xing'wu'ju'ji	100
@@ -10601,8 +10597,7 @@
 猎兽魁首卓荦不羁	lie'shou'kui'shou'zhuo'luo'bu'ji	100
 猎手之舞	lie'shou'zhi'wu	100
 列斯诺娃	lie'si'nuo'wa	100
-列忒勒	lie'tei'le	100
-列忒勒	lie'tui'le	100
+列忒勒	lie'te'le	100
 列王与宗室史	lie'wang'yu'zong'shi'shi	100
 列为经典	lie'wei'jing'dian	100
 列文谢夫斯基	lie'wen'xie'fu'si'ji	100
@@ -11446,8 +11441,7 @@
 络命丝	luo'ming'si	100
 罗纳布韦之梦	luo'na'bu'wei'zhi'meng	100
 罗纳克	luo'na'ke	100
-罗涅忒	luo'nie'tei	100
-罗涅忒	luo'nie'tui	100
+罗涅忒	luo'nie'te	100
 洛浦希娜	luo'pu'xi'na	100
 萝茜金娜	luo'qian'jin'na	100
 萝茜金娜	luo'xi'jin'na	100
@@ -12000,14 +11994,6 @@
 美铃	mei'ling	100
 寐领围垣	mei'ling'wei'yuan	100
 玫莉莎	mei'li'sha	100
-美露莘	mei'lou'shen	100
-美露莘	mei'lou'xin	100
-美露莘	mei'lu'shen	100
-美露莘	mei'lu'shen	100
-美露莘	mei'lu'xin	100
-美露莘	mei'lu'xin	100
-美露辛	mei'lou'xin	100
-美露辛	mei'lu'xin	100
 梅洛	mei'luo	100
 梅洛彼得堡	mei'luo'bi'de'bao	100
 梅洛彼得堡	mei'luo'bi'dei'bao	100
@@ -12017,6 +12003,7 @@
 梅洛彼得堡看守	mei'luo'bi'dei'bao'kan'shou	100
 梅洛彼得生活场景	mei'luo'bi'de'sheng'huo'chang'jing	100
 梅洛彼得生活场景	mei'luo'bi'dei'sheng'huo'chang'jing	100
+美露莘	mei'lu'xin	100
 莓莓果酱	mei'mei'guo'jiang	100
 美梦如是	mei'meng'ru'shi	100
 美妙旅程	mei'miao'lv'cheng	100
@@ -12033,8 +12020,6 @@
 梅瑟娜	mei'se'na	100
 莓色香颂	mei'se'xiang'song	100
 梅莎	mei'sha	100
-梅莘	mei'shen	100
-梅莘	mei'xin	100
 美食大盗	mei'shi'da'dao	100
 梅诗金	mei'shi'jin	100
 美食美酒的华丽外衣	mei'shi'mei'jiu'de'hua'li'wai'yi	100
@@ -12051,6 +12036,7 @@
 美味汤锅	mei'wei'tang'guo	100
 玫熙	mei'xi	100
 梅谢斯卡娅	mei'xie'si'ka'ya	100
+梅莘	mei'xin	100
 梅西娜	mei'xi'na	100
 美学灵感	mei'xue'ling'gan	100
 梅亚	mei'ya	100
@@ -12357,8 +12343,7 @@
 明澄一色	ming'deng'yi'se	100
 明晨之镜	ming'chen'zhi'jing	100
 鸣川鹈饲	ming'chuan'ti'si	100
-名刀镡	ming'dao'chan	100
-名刀镡	ming'dao'tan	100
+名刀镡	ming'dao'xin	100
 命定将焚的虹光	ming'ding'jiang'fen'de'hong'guang	100
 鸣镝破噩	ming'di'po'e	100
 名工怀宝	ming'gong'huai'bao	100
@@ -12441,8 +12426,7 @@
 名为杜林的故事	ming'wei'du'lin'de'gu'shi	100
 名为故事的魔法	ming'wei'gu'shi'de'mo'fa	100
 名为夜的孤岛	ming'wei'ye'de'gu'dao	100
-明威之镡	ming'wei'zhi'chan	100
-明威之镡	ming'wei'zhi'tan	100
+明威之镡	ming'wei'zhi'xin	100
 明威之月	ming'wei'zhi'yue	100
 鸣霞浮生石	ming'xia'fu'sheng'shi	100
 茗乡田舍	ming'xiang'tian'she	100
@@ -12621,6 +12605,7 @@
 魔弹一闪	mo'tan'yi'shan	100
 魔导	mo'dao	100
 魔导师大人	mo'dao'shi'da'ren	100
+魔导套	mo'dao'tao	100
 莫德斯特	mo'de'si'te	100
 莫蒂西娅	mo'di'xi'ya	100
 莫尔吉	mo'er'ji	100
@@ -13179,22 +13164,18 @@
 妮佩卡	ni'pei'ka	100
 你其实听得见吧	ni'qi'shi'ting'de'jian'ba	100
 你其实听得见吧	ni'qi'shi'ting'dei'jian'ba	100
-泥染的刀镡	ni'ran'de'dao'chan	100
-泥染的刀镡	ni'ran'de'dao'tan	100
+泥染的刀镡	ni'ran'de'dao'xin	100
 尼什	ni'shen	100
 尼什	ni'shi	100
 你是否相信极乐城	ni'shi'fou'xiang'xin'ji'le'cheng	100
 你是否相信极乐城	ni'shi'fou'xiang'xin'ji'yue'cheng	100
-拟似燃素	ni'shi'ran'su	100
-拟似燃素	ni'si'ran'su	100
-拟似燃素独角鱼	ni'shi'ran'su'du'jiao'yu	100
-拟似燃素独角鱼	ni'shi'ran'su'du'jue'yu	100
-拟似燃素独角鱼	ni'si'ran'su'du'jiao'yu	100
-拟似燃素独角鱼	ni'si'ran'su'du'jue'yu	100
 你是如此美丽	ni'shi'ru'ci'mei'li	100
 你是谁的子孙	ni'shi'shui'de'zi'sun	100
 逆时之晷	ni'shi'zhi'gui	100
 猊兽	ni'shou	100
+拟似燃素	ni'si'ran'su	100
+拟似燃素独角鱼	ni'si'ran'su'du'jiao'yu	100
+拟似燃素独角鱼	ni'si'ran'su'du'jue'yu	100
 你所不知道的事	ni'suo'bu'zhi'dao'de'shi	100
 你所无法想象的爱	ni'suo'wu'fa'xiang'xiang'de'ai	100
 拟态三连击	ni'tai'san'lian'ji	100
@@ -13650,8 +13631,7 @@
 破茧而行	po'jian'er'xing	100
 迫近的客星	po'jin'de'ke'xing	100
 破尽无明	po'jin'wu'ming	100
-破旧的刀镡	po'jiu'de'dao'chan	100
-破旧的刀镡	po'jiu'de'dao'tan	100
+破旧的刀镡	po'jiu'de'dao'xin	100
 破局矢	po'ju'shi	100
 破空白铁小堇瓜	po'kong'bai'tie'xiao'jin'gua	100
 破空轰动	po'kong'hong'dong	100
@@ -14895,8 +14875,6 @@
 仁三	ren'san	100
 人生的波峰与波谷	ren'sheng'de'bo'feng'yu'bo'gu	100
 任务总览	ren'wu'zong'lan	100
-刃研似璧澄	ren'yan'shi'bi'cheng	100
-刃研似璧澄	ren'yan'shi'bi'deng	100
 刃研似璧澄	ren'yan'si'bi'cheng	100
 刃研似璧澄	ren'yan'si'bi'deng	100
 人一等	ren'yi'deng	100
@@ -15089,7 +15067,6 @@
 入彀者	ru'gou'zhe	100
 入彀者多多益善	ru'gou'zhe'duo'duo'yi'shan	100
 如光流变	ru'guang'liu'bian	100
-如光似电	ru'guang'shi'dian	100
 如光似电	ru'guang'si'dian	100
 如光骤现	ru'guang'zhou'xian	100
 如果在冬夜	ru'guo'zai'dong'ye	100
@@ -15979,10 +15956,6 @@
 神篱凭代	shen'li'ping'dai	100
 神里屋敷	shen'li'wu'fu	100
 神篱之御荫	shen'li'zhi'yu'yin	100
-莘露的赠礼	shen'lou'de'zeng'li	100
-莘露的赠礼	shen'lu'de'zeng'li	100
-莘露的赠礼	xin'lou'de'zeng'li	100
-莘露的赠礼	xin'lu'de'zeng'li	100
 蜃楼战记	shen'lou'zhan'ji	100
 身沦魂销	shen'lun'hun'xiao	100
 什么出	shen'me'chu	100
@@ -16275,8 +16248,6 @@
 释凌咏冰	shi'ling'yong'bing	100
 十六倍曼陀草	shi'liu'bei'man'tuo'cao	100
 石榴开怀	shi'liu'kai'huai	100
-似理转圜	shi'li'zhuan'huan	100
-似理转圜	si'li'zhuan'huan	100
 莳萝	shi'luo	100
 室罗婆耽学院	shi'luo'po'dan'xue'yuan	100
 室罗婆耽之旗	shi'luo'po'dan'zhi'qi	100
@@ -17011,6 +16982,7 @@
 斯里玛蒂	si'li'ma'di	100
 司令官	si'ling'guan	100
 四灵捧圣	si'ling'peng'sheng	100
+似理转圜	si'li'zhuan'huan	100
 祀珑	si'long	100
 祀珑赐像	si'long'ci'xiang	100
 祀珑典仪	si'long'dian'yi	100
@@ -17563,8 +17535,7 @@
 特拉洛坎夜幽灵	te'la'luo'kan'ye'you'ling	100
 特拉洛坎之绘	te'la'luo'kan'zhi'hui	100
 特拉帕尔	te'la'pa'er	100
-特拉忒	te'la'tei	100
-特拉忒	te'la'tui	100
+特拉忒	te'la'te	100
 特拉扎库伊洛特尔	te'la'zha'ku'yi'luo'te'er	100
 特拉佐莉	te'la'zuo'li	100
 特雷斯	te'lei'si	100
@@ -18786,9 +18757,7 @@
 文四爷	wen'si'ye	100
 温斯泽	wen'si'ze	100
 稳态载频	wen'tai'zai'pin	100
-问题美露莘	wen'ti'mei'lou'shen	100
 问题美露莘	wen'ti'mei'lou'xin	100
-问题美露莘	wen'ti'mei'lu'shen	100
 问题美露莘	wen'ti'mei'lu'xin	100
 稳稳蘑菇	wen'wen'mo'gu	100
 文物展柜	wen'wu'zhan'gui	100
@@ -20172,6 +20141,8 @@
 新六狐传	xin'liu'hu'zhuan	100
 心理诊疗	xin'li'zhen'liao	100
 心理诊疗师	xin'li'zhen'liao'shi	100
+莘露的赠礼	xin'lou'de'zeng'li	100
+莘露的赠礼	xin'lu'de'zeng'li	100
 新名撰聿	xin'ming'zhuan'yu	100
 信鸟	xin'niao	100
 辛努海	xin'nu'hai	100
@@ -20277,8 +20248,7 @@
 息燧之笛	xi'sui'zhi'di	100
 西索斯	xi'suo'si	100
 希塔塔	xi'ta'ta	100
-希忒	xi'tei	100
-希忒	xi'tui	100
+希忒	xi'te	100
 茜特菈莉	xi'te'la'li	100
 茜特菈莉	xi'te'la'li	100
 茜特菈琳	xi'te'la'lin	100
@@ -21709,8 +21679,7 @@
 荧草窟	ying'cao'ku	100
 樱尘步道	ying'chen'bu'dao	100
 迎春的轮舞	ying'chun'de'lun'wu	100
-影打刀镡	ying'da'dao'chan	100
-影打刀镡	ying'da'dao'tan	100
+影打刀镡	ying'da'dao'xin	100
 萤灯	ying'deng	100
 硬顶	ying'ding	100
 营地屏障	ying'di'ping'zhang	100
@@ -22017,10 +21986,6 @@
 伊绍古	yi'shao'gu	100
 溢神的猜想	yi'shen'de'cai'xiang	100
 溢神的论证	yi'shen'de'lun'zheng	100
-疑似宝石独角鱼	yi'shi'bao'shi'du'jiao'yu	100
-疑似宝石独角鱼	yi'shi'bao'shi'du'jue'yu	100
-疑似宝石独角鱼	yi'si'bao'shi'du'jiao'yu	100
-疑似宝石独角鱼	yi'si'bao'shi'du'jue'yu	100
 遗世边垒	yi'shi'bian'lei	100
 异时的流星	yi'shi'de'liu'xing	100
 异世界行记	yi'shi'jie'xing'ji	100
@@ -22038,6 +22003,8 @@
 弈术	yi'shu	100
 艺术与生活	yi'shu'yu'sheng'huo	100
 遗嗣	yi'si	100
+疑似宝石独角鱼	yi'si'bao'shi'du'jiao'yu	100
+疑似宝石独角鱼	yi'si'bao'shi'du'jue'yu	100
 伊丝翠	yi'si'cui	100
 伊丝黛莱	yi'si'dai'lai	100
 伊斯丁豪斯	yi'si'ding'hao'si	100
@@ -22053,8 +22020,7 @@
 遗祀玉珑	yi'si'yu'long	100
 绎思振笔集	yi'si'zhen'bi'ji	100
 依随的策援	yi'sui'de'ce'yuan	100
-以索忒	yi'suo'tei	100
-以索忒	yi'suo'tui	100
+以索忒	yi'suo'te	100
 一汤二鹰三鸣神	yi'tang'er'ying'san'ming'shen	100
 一条枫丹信息	yi'tiao'feng'dan'xin'xi	100
 一条名叫洛蒂娅的鱼	yi'tiao'ming'jiao'luo'di'ya'de'yu	100
@@ -24280,8 +24246,6 @@
 茁壮菌核	zhuo'zhuang'jun'he	100
 灼灼彩菊	zhuo'zhuo'cai'ju	100
 灼灼效果	zhuo'zhuo'xiao'guo	100
-朱漆	zhu'qi	100
-朱漆垂香木	zhu'qi'chui'xiang'mu	100
 朱漆垂香木百宝阁	zhu'qi'chui'xiang'mu'bai'bao'ge	100
 朱漆火印	zhu'qi'huo'yin	100
 朱漆圆凳	zhu'qi'yuan'deng	100
@@ -24431,7 +24395,6 @@
 自信满满的须弥选手	zi'xin'man'man'de'xu'mi'xuan'shou	100
 兹亚布林	zi'ya'bu'lin	100
 姿影	zi'ying	100
-自由	zi'you	100
 自由的教导	zi'you'de'jiao'dao	100
 自由的凛风	zi'you'de'lin'feng	100
 自由的哲学	zi'you'de'zhe'xue	100
