@@ -127,7 +127,7 @@ fn build_sorted_output_from_text(input: &str) -> io::Result<Vec<u8>> {
 
     let sorted = sort_chinese_text(&content, HEADER_LINES).map_err(invalid_data)?;
     let version = parse_version_line(content[2])?;
-    let timestamp = chrono::Local::now().format("%Y.%m.%d %H:%M");
+    let timestamp = jiff::ZonedDateTime::now().strftime("%Y.%m.%d %H:%M");
 
     let mut output = Vec::with_capacity(input.len());
     writeln!(output, "---")?;
