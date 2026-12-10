@@ -1,6 +1,6 @@
 ---
 name: yuanshen
-version: "7.2(7) | 2026.11.23 20:10"
+version: "7.2(9) | 2026.12.10 09:27"
 sort: original
 use_preset_vocabulary: false
 ...
@@ -2132,6 +2132,7 @@ use_preset_vocabulary: false
 朝仓
 超导
 超导反应
+超导套
 超大型动力协运枢纽
 超定归约律
 潮哥
@@ -3425,6 +3426,7 @@ use_preset_vocabulary: false
 地下小镇
 砥心
 地形障碍
+地心之花
 迪希雅
 地巡
 蒂雅
@@ -9847,6 +9849,7 @@ use_preset_vocabulary: false
 雳震大灵显化身
 理之冠
 理智牌局
+理之执政
 立柱
 莉兹
 栗子酱
@@ -11104,6 +11107,7 @@ use_preset_vocabulary: false
 魔弹一闪
 魔导
 魔导师大人
+魔导套
 莫德斯特
 莫蒂西娅
 莫尔吉
@@ -18071,6 +18075,7 @@ use_preset_vocabulary: false
 新深渊
 信使
 新世界的交响
+新世界的经纬图
 心识蕴藏之种
 新手盗宝鼬
 新手长枪
@@ -19892,6 +19897,7 @@ use_preset_vocabulary: false
 勇敢的特奎
 永恒
 永恒冰雪的幻景
+永恒超验统辖矩阵
 永恒的守护者
 永恒的颂福纳
 永恒的信仰
@@ -21908,8 +21914,6 @@ use_preset_vocabulary: false
 茁壮菌核
 灼灼彩菊
 灼灼效果
-朱漆
-朱漆垂香木
 朱漆垂香木百宝阁
 朱漆火印
 朱漆圆凳
@@ -21944,7 +21948,6 @@ use_preset_vocabulary: false
 朱特
 铸铁泛用炉具
 铸铁双用摆灯
-驻外资质审核
 驻外资质审核办公室
 祝我良朝
 诸武集成校笺
@@ -22047,7 +22050,6 @@ use_preset_vocabulary: false
 自信满满的须弥选手
 兹亚布林
 姿影
-自由
 自由的教导
 自由的凛风
 自由的哲学
