@@ -1622,6 +1622,7 @@
 伯德里科	bo'de'li'ke	100
 博德瓦尔	bo'de'wa'er	100
 博德瓦洛维奇	bo'de'wa'luo'wei'qi	100
+博得沃普拉酒业	bo'de'wo'pu'la'jiu'ye	100
 波蒂埃	bo'di'ai	100
 波蒂莉	bo'di'li	100
 波蒂薇	bo'di'wei	100
@@ -5857,6 +5858,8 @@
 圭璧	gui'bi	100
 贵宾的凭证	gui'bin'de'ping'zheng	100
 鬼伯伯	gui'bo'bo	100
+归藏	gui'cang	100
+归藏	gui'zang	100
 归藏三隐	gui'cang'san'yin	100
 归藏三隐	gui'zang'san'yin	100
 贵重的靛紫	gui'chong'de'dian'zi	100
@@ -10231,6 +10234,7 @@
 炼金药剂危机	lian'jin'yao'ji'wei'ji	100
 炼金与经营	lian'jin'yu'jing'ying	100
 联络尼可	lian'luo'ni'ke	100
+连山	lian'shan	100
 连山二贤	lian'shan'er'xian	100
 链式反应	lian'shi'fan'ying	100
 连势三重腾跃	lian'shi'san'chong'teng'yue	100
@@ -13337,6 +13341,7 @@
 瓶中人的天慧	ping'zhong'ren'de'tian'hui	100
 频率超限回路	pin'lv'chao'xian'hui'lu	100
 品梦一刻	pin'meng'yi'ke	100
+品牌特许金	pin'pai'te'xu'jin	100
 品牌形象顾问	pin'pai'xing'xiang'gu'wen	100
 频闪诱饵	pin'shan'you'er	100
 品星观月	pin'xing'guan'yue	100
@@ -16697,6 +16702,8 @@
 斯塔杜欣	si'ta'du'xin	100
 斯塔夫罗金	si'ta'fu'luo'jin	100
 斯塔拉诺夫	si'ta'la'nuo'fu	100
+斯塔洛普拉	si'ta'luo'pu'la	100
+斯塔洛普拉酒业	si'ta'luo'pu'la'jiu'ye	100
 斯坦利	si'tan'li	100
 斯特凡	si'te'fan	100
 斯特里诺夫	si'te'li'nuo'fu	100
@@ -20750,6 +20757,7 @@
 妖精缙绅	yao'jing'jin'shen	100
 妖精绿艾	yao'jing'lv'ai	100
 妖精秘密语	yao'jing'mi'mi'yu	100
+妖精酿造指导费	yao'jing'niang'zao'zhi'dao'fei	100
 药剂通识	yao'ji'tong'shi	100
 遥久之歌	yao'jiu'zhi'ge	100
 药剂应对法	yao'ji'ying'dui'fa	100

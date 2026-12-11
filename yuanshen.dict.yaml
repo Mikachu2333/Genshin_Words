@@ -1,6 +1,6 @@
 ---
 name: yuanshen
-version: "7.2(11) | 2026.12.10 21:05"
+version: "7.2(12) | 2026.12.11 19:47"
 sort: original
 use_preset_vocabulary: false
 ...
@@ -1542,6 +1542,7 @@ use_preset_vocabulary: false
 伯德里科
 博德瓦尔
 博德瓦洛维奇
+博得沃普拉酒业
 波蒂埃
 波蒂莉
 波蒂薇
@@ -5166,6 +5167,7 @@ use_preset_vocabulary: false
 圭璧
 贵宾的凭证
 鬼伯伯
+归藏
 归藏三隐
 轨道抛掷
 轨道组合
@@ -9184,6 +9186,7 @@ use_preset_vocabulary: false
 炼金药剂危机
 炼金与经营
 联络尼可
+连山
 连山二贤
 链式反应
 连势三重腾跃
@@ -12042,6 +12045,7 @@ use_preset_vocabulary: false
 瓶中人的天慧
 频率超限回路
 品梦一刻
+品牌特许金
 品牌形象顾问
 频闪诱饵
 品星观月
@@ -15204,6 +15208,8 @@ use_preset_vocabulary: false
 斯塔杜欣
 斯塔夫罗金
 斯塔拉诺夫
+斯塔洛普拉
+斯塔洛普拉酒业
 斯坦利
 斯特凡
 斯特里诺夫
@@ -18992,6 +18998,7 @@ use_preset_vocabulary: false
 妖精缙绅
 妖精绿艾
 妖精秘密语
+妖精酿造指导费
 药剂通识
 遥久之歌
 药剂应对法
