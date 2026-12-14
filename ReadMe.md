@@ -9,123 +9,101 @@
 
 两个文件从同一份 Rime 源词库生成。手工注音与多音词的不同读音分别保留。
 
-## 每版本更新
+## 分步更新流程
 
 需要 Python 3.12 及以上、Git、本项目的两个拼音程序，以及本地数据源：
 
 | 项目 | 用途 | 默认位置 |
 | --- | --- | --- |
 | Snap.Metadata | 角色、技能、物品、成就和家具等中文字段 | `../Snap.Metadata` |
-| Genshin_NPC_DATA | 导出 NPC、地点、称号、任务等带分类的词源 | `../Genshin_NPC_DATA` |
+| Genshin_NPC_DATA | 导出 NPC、地点、称号、任务等词源 | `../Genshin_NPC_DATA` |
 | GenshinData | NPC 提取程序读取的原始表与 TextMap | `../animegamedata2` |
 
-先更新两个数据仓库，再在本项目目录运行批处理。四个提交号分别对应两个数据仓库的上个版本和本次版本：
+`update_dictionary.py` 提供四个完全独立的子命令，每个步骤只做自己的工作，不会顺带触发其他仓库或改动正式词库。
+
+### 1. 单独清洗任意词表（正则 + 去重）
+
+例如只对 `final_npc.txt`（或其他手动整理的文本）跑 `replace_self.py` 正则链、内部保序去重，并过滤 `yuanshen.dict.yaml` 里已收录的词条：
 
 ```powershell
-python update_dictionary.py <旧Metadata提交> <新Metadata提交> --npc-before <旧GenshinData提交> --npc-after <新GenshinData提交>
+python update_dictionary.py clean final_npc.txt -o .cache/npc_cleaned.txt
 ```
 
-本地已经验证过的例子：
+常用参数：
+
+- `-i` / `--in-place`：原地写回单个输入文件。
+- `--no-dict-filter`：不过滤正式词库中已有的词，只做正则清洗与自身去重。
+- `--exclude <旧文件>`：按相同正则清洗参考文件并排除已有行（可多次指定）。
+- `--exclude-raw <词表>`：按原文整行排除（可多次指定）。
+- `--mode prose|name`：`prose` 走完整正文正则链（默认）；`name` 仅去标记与引号保留完整名称。
+- `--max-length <N>`：可选将超过指定字数的新增词条分流到 `--over-length-output`（默认 `.cache/over_length.txt`）；不传则仅统计提示。
+
+### 2. 单独从 Snap.Metadata 提取版本增量
+
+不依赖 `Genshin_NPC_DATA` 或 `final_npc.txt`：
 
 ```powershell
-python update_dictionary.py 5e1637c5169f d9252d4f44c7 --npc-before c5ef717b7741 --npc-after d54f6f0d423d
+python update_dictionary.py extract-metadata 5e1637c5169f d9252d4f44c7 -o after_del.txt
 ```
 
-脚本依次构建 NPC 词源、提取版本增量、刷新保护表、纠错、按词汇拆长词、合并家具共有片段并过滤常用词。默认生成预览，正式词库保持原样。
-
-结果位于 `.cache/update/`：
-
-| 文件 | 内容 |
-| --- | --- |
-| `summary.md` | 数量统计和结果入口 |
-| `candidates.txt` | 本批原始候选，可反复重放 |
-| `new_texts.jsonl` | 新增原文、类别和字段位置 |
-| `retained.json` | 保留的新词及来源 |
-| `changes.json` | 每条删除、纠错和拆分的明细 |
-| `furniture_families.json` | 家具共有部分及差异部分 |
-| `review.json` | 无法自动确定的分词边界或手工读音问题 |
-| `preview.dict.yaml` | 整理结果预览，不含待复核项 |
-| `protected_terms.json` | 本批使用的分类保护表 |
-| `proposed_rules.json` | 包含自动长词边界的规则预览 |
-
-查看 `summary.md` 与 `review.json`。需要调整时，将决定写入 `curation_rules.json`，然后重放：
+区分专名与剧情正文，减少人工审校噪音：
 
 ```powershell
-python update_dictionary.py --candidates .cache/update/candidates.txt
+# 只提取角色、技能、武器、圣遗物、材料、成就标题、家具名等命名字段
+python update_dictionary.py extract-metadata 5e1637c5169f d9252d4f44c7 --names-only -o .cache/names.txt
+
+# 提取全部字段，同时额外输出 after_del.names.txt 与 after_del.prose.txt
+python update_dictionary.py extract-metadata 5e1637c5169f d9252d4f44c7 --split-kinds -o after_del.txt
 ```
 
-确认结果后应用：
-
-```powershell
-python update_dictionary.py --candidates .cache/update/candidates.txt --apply
-```
-
-存在待复核项时，`--apply` 会停止并列出问题。没有待复核项时，先在临时目录生成并排序 Rime、Fcitx5，两份输出都成功后更新正式词库，同时保存保护表和长词分段。之后提交词库、规则和保护表。
-
-常用路径参数：`--metadata`、`--npc-project`、`--npc-repo`、`--npc-sources`、`--output`。如果 NPC 词源已经生成，可以省略 `--npc-before` 和 `--npc-after`；此时使用现有 `term_sources.jsonl`，并将本项目人工维护的 `final_npc.txt` 作为补充词源。重放时默认读取候选文件同目录的保护表，也可用 `--sources` 指定。
-
-## 整理规则
-
-规则顺序为：精确纠错、超过十字的强制拆分、明确指定的拆分、专名保护、家具系列拆分、常用词与组合去重。
-
-成就名称与详情、技能名称与特效、角色名称与归属、命之座、天赋、武器名称与特效、圣遗物、天赋书，以及 NPC、地点、团体等专名按来源保护。超过十字时按词汇拆开，优先保留其中完整的专名。未知来源的组合词保留。
-
-家具允许拆分。程序从全部家具数据中寻找共有前缀和后缀：有“的”这类明确边界时至少需要两条同系列名称；无明确边界时至少需要三条，并检查剩余部分的词汇边界。图纸介绍中重复引用家具名，不会将它重新设为专名。
-
-例如：
-
-| 原词 | 处理结果 |
-| --- | --- |
-| 阿赫玛尔的故事 | 按明确规则拆开，保留“阿赫玛尔” |
-| 阿赫玛尔之须、阿赫玛尔之眼 | 保留整词 |
-| 慈爱的教导、慈爱的指引、慈爱的哲学、慈爱的淑女帽 | 天赋书和圣遗物，保留整词 |
-| 基地的宝库大门、基地的沉静漫射 | “基地”“的”由基础词库提供，保留“宝库大门”“沉静漫射” |
-| 智慧之城的丝缕、智慧之城的兼罗 | 共有部分“智慧之城”只收录一次，再保留差异部分 |
-
-常用词依据固定版本的词频表判断，默认门槛为 500；标为人名、地名、团体名或其他专名的词不作为常用词删除。词频来源和许可证见 [data/README.md](data/README.md)。
-
-在 `curation_rules.json` 中保存人工决定：
-
-| 字段 | 用途 |
-| --- | --- |
-| `keep` | 整词保留 |
-| `common_words` | 补充容易输入的普通词 |
-| `composable` | 允许尝试组合去重的已核对短语 |
-| `split` | 指定分词边界，分段必须逐字拼回原词且每段最多十字 |
-| `corrections` | 错词、正确词和原始文本证据 |
-| `exclude` | 经核对的提取残片，记录排除原因和原文证据 |
-| `common_min_frequency` | 常用词频门槛 |
-| `furniture_min_family` | 家具系列所需的最少名称数，默认 2 |
-
-手工修订会用于后续版本。纠错采用完整词精确替换，不依据近形或近音自动改字；带手工拼音的错词必须同时指定新拼音列。
-
-家具的人工拆分边界也会用于自动系列拆分：已修正的片段不会在重新导入完整家具名时再次生成。摆设图纸和摆设套装图纸都按家具处理。
-
-## 整理已有词库
-
-预览：
-
-```powershell
-python curate_dictionary.py
-```
-
-应用并同步两个输入法格式：
-
-```powershell
-python merge.py --no-append
-```
-
-预览明细在 `.cache/curation_report.json`，合并明细在 `.cache/merge_report.json`。`curate_dictionary.py --write` 只更新 Rime 源文件。需要重建保护表时加 `--refresh-sources`。
-
-仍可单独运行 `extract_words.py <旧提交> <新提交>`，审校 `after_del.txt` 后运行 `merge.py`。省略提交号时使用下列区间：
+仍兼容直接运行 `extract_words.py`（省略 commit 号时读取下方区间；历史快照缓存于 `.snapshots/<完整提交号>/`，强制重解包加 `--rebuild`）：
 
 `git diff 5e1637c5169f..d9252d4f44c7`
 
-历史快照保存在 `.snapshots/<完整提交号>/`；修改文字处理规则后可复用，强制重新解包使用 `--rebuild`。
+### 3. 单独从 Genshin_NPC_DATA 提取并清洗
 
-本次清理的逐词记录见 [整理报告](reports/curation-2026-11-23.md) 和 [JSON 明细](reports/curation-2026-11-23.json)。
+```powershell
+# 调用 Genshin_NPC_DATA/build.py 后直接对产出的 final_npc.txt 做正则清洗与去重
+python update_dictionary.py extract-npc d54f6f0d42 a311cd77d7 -o .cache/npc_cleaned.txt
 
-后续逐行重审见 [重审报告](reports/reaudit-2026-11-23.md)、[逐行记录](reports/reaudit-2026-11-23.tsv) 和 [变更证据](reports/reaudit-2026-11-23.json)。
+# 跳过 build.py，直接清洗现成文件
+python update_dictionary.py extract-npc --from-file final_npc.txt -o .cache/npc_cleaned.txt
+```
+
+### 4. 合并人工审校结果并更新双格式词库
+
+审校完候选词表后，合并一个或多个文件（默认 `after_del.txt`）：
+
+```powershell
+python update_dictionary.py merge after_del.txt
+python update_dictionary.py merge .cache/names.txt .cache/npc_cleaned.txt
+```
+
+或直接运行 `merge.py`：
+
+```powershell
+python merge.py
+python merge.py --no-append   # 仅校验、去重并重新排序/同步 Fcitx5
+```
+
+合并时会自动检查：
+
+- 所有词条均为纯汉字，去除完全重复行，同时保留同一词条的不同手工读音；
+- 超过 10 字的检查仅针对**新增词条**，旧词库中已有的词条直接跳过保留；超出 10 字的新增词条不会自动入库，而是集中累积去重写入 `.cache/over_length.txt`（可用 `--over-length-output` 指定路径），方便手动决定是否加入（或审校后配合 `--allow-long` 合并）；
+- 先在临时目录依次运行 `genshin_pinyin_sort.exe` 与 `genshin_pinyin_add.exe`，两份词库都生成成功后才原子替换正式文件。
+
+## 代码结构
+
+| 文件 | 职责 |
+| --- | --- |
+| `dict_io.py` | Rime 词典读写、纯汉字校验、整行去重与原子写入 |
+| `replace_self.py` | 预编译正则规则表、正文清洗链与名称规范化 |
+| `text_fields.py` | `Snap.Metadata` 字段映射表及命名/正文分类 |
+| `extract_words.py` | `Snap.Metadata` 快照解包与增量提取 |
+| `merge.py` | 合并词表、词长检查与双输入法词库原子发布 |
+| `update_dictionary.py` | 统一分步 CLI（`clean` / `extract-metadata` / `extract-npc` / `merge`） |
+
+历史清理记录保存在 `reports/` 目录。
 
 ## 拼音配置与验证
 
@@ -134,8 +112,6 @@ python merge.py --no-append
 ```powershell
 python -m unittest discover -s tests -v
 ```
-
-测试覆盖来源分类、家具系列拆分、专名保护、长词边界、纠错、手工注音、批次复核和生成失败时的文件保留。
 
 ## 数据来源
 

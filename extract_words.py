@@ -1,102 +1,106 @@
-"""从 Snap.Metadata 的两个 commit 快照里取字段文本，做差集后走词条管线。
+"""从 Snap.Metadata 的两个 commit 快照里提取新增中文文本并走正则清洗与去重。
 
 流程：
 1. 按 commit id 把两次快照的 `Genshin/CHS` 解包到 `.snapshots/<hash>/`（可复用）
-2. 用 `text_fields.py` 的字段表逐文件取值
+2. 用 `text_fields.py` 的字段表逐文件取值，区分命名字段（name）与正文（prose）
 3. 按文本与类别计算差集，保留新增文本和首次作为名称出现的旧文本
-4. 两侧按类别处理：名称和特效保留内容，普通正文走 `replace_self.py`，再做行级差集：
-   一条长文本改了几个字仍算新增，但它切出来的行大多在旧版本里早就有了
-5. 去掉 `yuanshen.dict.yaml` 里已经收录的词条
-6. 追加手工维护的 `final_npc.txt`（不参与上面两步过滤），按新文本顺序去重
-7. 输出 `after_del.txt` 并刷新分类保护表，等待人工审校
+4. 名称字段做名称规范化，正文走 `replace_self.py` 正则链，再对旧快照做行级差集
+5. 去掉 `yuanshen.dict.yaml` 里已经收录的词条并保序去重
+6. 输出候选词表（可选 `--names-only` 只取命名字段，或 `--split-kinds` 分文件输出）
 """
 
 import argparse
+from collections.abc import Sequence
+from dataclasses import dataclass
 import io
 import json
 import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
 import tarfile
-from pathlib import Path
 
-from replace_self import (
-    collapse_blank_lines,
-    delete_chars,
-    delete_fight,
-    delete_items,
-    delete_none_chinese,
-    delete_num,
-    delete_style,
-    keep_han_entries,
-    replace_percent,
-    replace_text_line,
-    replace_to_newline,
+from dict_io import (
+    BASE_DIR,
+    DEFAULT_DICTIONARY_PATH,
+    deduplicate_lines,
+    load_dictionary_words,
+    write_text_atomic,
 )
-from curation_sources import build_sources, metadata_records, name_entries, write_sources
-from curate_dictionary import read_dictionary
+from replace_self import clean_text_lines
+from text_fields import metadata_records
 
-DEFAULT_METADATA_PATH = Path("F:/LanguageLearning/Snap.Metadata")
-# main() 会按 `SNAP_METADATA_PATH` 或 `--metadata` 覆盖它
-SNAP_METADATA_PATH = DEFAULT_METADATA_PATH
-COMMIT_RANGE_PATH = Path("ReadMe.md")
-# 解包出来的快照与原始新增文本都放在工作区里，方便对照 JSON 排查
-SNAPSHOT_ROOT = Path(".snapshots")
-# 每条原始文本一行 JSON，字段值里的换行不会破坏这个文件，去掉正则后可以直接重放
-RAW_TEXT_PATH = Path(".cache/new_texts.jsonl")
-OUTPUT_PATH = Path("after_del.txt")
-SOURCE_OUTPUT_PATH = Path(__file__).resolve().parent / "data/protected_terms.json"
-# 已经收录的词条不必再进 after_del.txt
-DICTIONARY_PATH = Path("yuanshen.dict.yaml")
-# 手工维护的词源，每个版本自行更新，与 JSON 新增文本走同一套切分规则
-MANUAL_TEXT_SOURCES: tuple[Path, ...] = (Path("final_npc.txt"),)
+DEFAULT_METADATA_PATH = BASE_DIR.parent / "Snap.Metadata"
+DEFAULT_SNAPSHOT_ROOT = BASE_DIR / ".snapshots"
+DEFAULT_RAW_TEXT_PATH = BASE_DIR / ".cache" / "new_texts.jsonl"
+DEFAULT_OUTPUT_PATH = BASE_DIR / "after_del.txt"
 
 TEXT_SUBDIR = Path("Genshin") / "CHS"
 COMMIT_RANGE_PATTERN = re.compile(r"git diff ([0-9a-f]{7,40})\.\.([0-9a-f]{7,40})")
 REPORT_FILE_LIMIT = 20
 
 
-def git(*arguments: str) -> bytes:
+@dataclass(frozen=True)
+class ExtractResult:
+    old_hash: str
+    new_hash: str
+    new_text_count: int
+    words: list[str]
+    name_words: list[str]
+    prose_words: list[str]
+    output_path: Path
+    names_output_path: Path | None = None
+    prose_output_path: Path | None = None
+
+
+def git(metadata_repo: Path, *arguments: str) -> bytes:
     return subprocess.run(
-        ["git", *arguments], cwd=SNAP_METADATA_PATH,
+        ["git", *arguments],
+        cwd=metadata_repo,
         capture_output=True,
         check=True,
     ).stdout
 
 
-def resolve_rev(rev: str) -> str:
+def resolve_rev(metadata_repo: Path, rev: str) -> str:
     try:
-        return git("rev-parse", "--verify", f"{rev}^{{commit}}").decode().strip()
+        return git(metadata_repo, "rev-parse", "--verify", f"{rev}^{{commit}}").decode().strip()
     except subprocess.CalledProcessError as error:
         raise SystemExit(f"Snap.Metadata 里找不到 commit：{rev}") from error
 
 
-def commit_subject(rev: str) -> str:
-    return git("log", "-1", "--format=%s", rev).decode("utf-8").strip()
+def commit_subject(metadata_repo: Path, rev: str) -> str:
+    return git(metadata_repo, "log", "-1", "--format=%s", rev).decode("utf-8").strip()
 
 
-def commit_range() -> tuple[str, str]:
-    readme = COMMIT_RANGE_PATH.read_text(encoding="utf-8")
+def commit_range(readme_path: Path = BASE_DIR / "ReadMe.md") -> tuple[str, str]:
+    readme = readme_path.read_text(encoding="utf-8")
     match = COMMIT_RANGE_PATTERN.search(readme)
     if match is None:
         raise ValueError(
-            f"{COMMIT_RANGE_PATH} 里找不到 `git diff <old>..<new>` 形式的 commit 区间，"
+            f"{readme_path} 里找不到 `git diff <old>..<new>` 形式的 commit 区间，"
             "也可以直接在命令行给出两个 commit id"
         )
     return match.group(1), match.group(2)
 
 
-def extract_snapshot(rev: str, rebuild: bool = False) -> tuple[str, Path]:
-    """把 commit 下的 CHS 快照解包到 `.snapshots/<完整 hash>/`，返回 hash 与目录。"""
-    resolved = resolve_rev(rev)
-    destination = SNAPSHOT_ROOT / resolved
+def extract_snapshot(
+    metadata_repo: Path,
+    rev: str,
+    snapshot_root: Path = DEFAULT_SNAPSHOT_ROOT,
+    *,
+    rebuild: bool = False,
+) -> tuple[str, Path]:
+    """把 commit 下的 CHS 快照解包到 `<snapshot_root>/<完整 hash>/`，返回 hash 与目录。"""
+    resolved = resolve_rev(metadata_repo, rev)
+    destination = snapshot_root / resolved
     content = destination / TEXT_SUBDIR
     if rebuild and destination.exists():
         shutil.rmtree(destination)
     if not content.is_dir():
         destination.mkdir(parents=True, exist_ok=True)
-        archive = git("archive", "--format=tar", resolved, "--", TEXT_SUBDIR.as_posix())
+        archive = git(metadata_repo, "archive", "--format=tar", resolved, "--", TEXT_SUBDIR.as_posix())
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
             tar.extractall(destination, filter="data")
     if not content.is_dir():
@@ -105,13 +109,22 @@ def extract_snapshot(rev: str, rebuild: bool = False) -> tuple[str, Path]:
 
 
 def new_text_groups(
-    old_snapshot: Path, new_snapshot: Path
+    old_snapshot: Path,
+    new_snapshot: Path,
+    *,
+    include_prose: bool = True,
 ) -> list[tuple[str, list[dict[str, str]]]]:
     """新快照里出现、旧快照里没有的文本，按文件分组并保持 JSON 中的顺序。"""
-    known = {(text, kind) for text, kind, _ in metadata_records(old_snapshot)}
-    grouped = {}
-    reported = set()
+    known = {
+        (text, kind)
+        for text, kind, _ in metadata_records(old_snapshot)
+        if include_prose or kind == "name"
+    }
+    grouped: dict[str, list[dict[str, str]]] = {}
+    reported: set[tuple[str, str]] = set()
     for text, kind, source in metadata_records(new_snapshot):
+        if not include_prose and kind != "name":
+            continue
         key = (text, kind)
         if key in known or key in reported:
             continue
@@ -122,60 +135,20 @@ def new_text_groups(
     return list(grouped.items())
 
 
-def manual_text_values() -> list[str]:
-    values: list[str] = []
-    for source in MANUAL_TEXT_SOURCES:
-        values.extend(
-            line.strip()
-            for line in source.read_text(encoding="utf-8").splitlines()
-            if line.strip()
-        )
-    return values
-
-
-def process_text(text: str) -> str:
-    """对新增文本套用词条规则，顺序与过去的 diff 流程一致。"""
-    text = delete_none_chinese(text)
-    # 表格行要在 delete_style 删掉 |{param…} 之前识别，否则只剩表头文字，无法与正文区分
-    text = delete_fight(text)
-    text = delete_style(text)
-    text = delete_chars(text)
-    text = delete_items(text)
-    text = replace_text_line(text)
-    text = delete_num(text)
-    text = replace_to_newline(text)
-    text = replace_percent(text)
-    text = delete_none_chinese(text)
-    text = replace_to_newline(text)
-    return keep_han_entries(collapse_blank_lines(text))
-
-
 def entry_lines(text: str, kind: str = "prose") -> list[str]:
-    """把一段字段文本切成词条行。"""
-    if kind in {"name", "protected_description", "furniture"}:
-        return name_entries(text)
-    return process_text(text).splitlines()
+    """把一段字段文本按类别清洗并切成纯汉字词条行。"""
+    mode = "name" if kind == "name" else "prose"
+    return clean_text_lines(text, mode=mode)
 
 
-def snapshot_entry_lines(snapshot: Path) -> set[str]:
-    """旧快照能切出来的全部词条行。
-
-    差集只在整条字段值上做是不够的：`大地勘探·朔雪覆降之国·其一` 改成 `…·其二`
-    算新值，可它切出来的 `大地勘探`、`朔雪覆降之国` 在旧版本里早就有了。
-    所以要先按同一套规则把旧值也切成行，再按行做差集。
-    """
+def snapshot_entry_lines(snapshot: Path, *, include_prose: bool = True) -> set[str]:
+    """旧快照能切出来的全部词条行，用于行级差集过滤。"""
     lines: set[str] = set()
     for text, kind, _ in metadata_records(snapshot):
+        if not include_prose and kind != "name":
+            continue
         lines.update(entry_lines(text, kind))
     return lines
-
-
-def dictionary_entries() -> set[str]:
-    """`yuanshen.dict.yaml` 里已经收录的词条，不必再进 after_del.txt。"""
-    if not DICTIONARY_PATH.exists():
-        print(f"找不到 {DICTIONARY_PATH}，跳过已收录词条过滤")
-        return set()
-    return {entry.word for entry in read_dictionary(DICTIONARY_PATH)[1]}
 
 
 def report_groups(groups: list[tuple[str, list[dict[str, str]]]]) -> None:
@@ -187,80 +160,62 @@ def report_groups(groups: list[tuple[str, list[dict[str, str]]]]) -> None:
         print(f"  …… 另有 {len(groups) - REPORT_FILE_LIMIT} 个文件")
 
 
-def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(
-        description="按两个 commit 的 Snap.Metadata 快照取新增文本"
-    )
-    parser.add_argument(
-        "revs",
-        nargs="*",
-        metavar="REV",
-        help="旧、新两个 commit id；省略时读 ReadMe.md 里的 `git diff <old>..<new>`",
-    )
-    parser.add_argument(
-        "--rebuild", action="store_true", help="删掉缓存，重新解包两次快照"
-    )
-    parser.add_argument(
-        "--metadata",
-        type=Path,
-        default=Path(os.environ.get("SNAP_METADATA_PATH", DEFAULT_METADATA_PATH)),
-        help="Snap.Metadata 克隆的位置，默认取 SNAP_METADATA_PATH 或代码里的路径",
-    )
-    parser.add_argument(
-        "--npc-sources", type=Path,
-        default=Path(__file__).resolve().parent.parent / "Genshin_NPC_DATA/term_sources.jsonl",
-        help="NPC 构建程序导出的分类来源表",
-    )
-    arguments = parser.parse_args(argv)
-    if not arguments.npc_sources.is_file():
-        parser.error(f"缺少 {arguments.npc_sources}，请先运行 Genshin_NPC_DATA/build.py")
-    global SNAP_METADATA_PATH
-    SNAP_METADATA_PATH = arguments.metadata
-    if not (SNAP_METADATA_PATH / ".git").exists():
-        parser.error(f"{SNAP_METADATA_PATH} 不是 Snap.Metadata 的 git 克隆")
-    if len(arguments.revs) == 2:
-        old_rev, new_rev = arguments.revs
-    elif not arguments.revs:
-        old_rev, new_rev = commit_range()
-    else:
-        parser.error("要么给两个 commit id，要么一个都不给（改为读 ReadMe.md）")
+def _kind_output_path(base_output: Path, suffix_label: str) -> Path:
+    return base_output.with_name(f"{base_output.stem}.{suffix_label}{base_output.suffix}")
 
-    old_hash, old_snapshot = extract_snapshot(old_rev, arguments.rebuild)
-    new_hash, new_snapshot = extract_snapshot(new_rev, arguments.rebuild)
-    print(f"旧快照 {old_rev} -> {old_hash[:12]}（{commit_subject(old_hash)}）")
-    print(f"新快照 {new_rev} -> {new_hash[:12]}（{commit_subject(new_hash)}）")
-    print(f"快照目录: {SNAPSHOT_ROOT}")
 
-    groups = new_text_groups(old_snapshot, new_snapshot)
+def extract_metadata(
+    old_rev: str,
+    new_rev: str,
+    *,
+    metadata_repo: Path = DEFAULT_METADATA_PATH,
+    dictionary_path: Path | None = DEFAULT_DICTIONARY_PATH,
+    output_path: Path = DEFAULT_OUTPUT_PATH,
+    snapshot_root: Path = DEFAULT_SNAPSHOT_ROOT,
+    raw_text_path: Path | None = DEFAULT_RAW_TEXT_PATH,
+    rebuild: bool = False,
+    include_prose: bool = True,
+    split_kinds: bool = False,
+    manual_sources: Sequence[Path] = (),
+) -> ExtractResult:
+    if not (metadata_repo / ".git").exists():
+        raise ValueError(f"{metadata_repo} 不是 Snap.Metadata 的 git 克隆")
+
+    old_hash, old_snapshot = extract_snapshot(metadata_repo, old_rev, snapshot_root, rebuild=rebuild)
+    new_hash, new_snapshot = extract_snapshot(metadata_repo, new_rev, snapshot_root, rebuild=rebuild)
+    print(f"旧快照 {old_rev} -> {old_hash[:12]}（{commit_subject(metadata_repo, old_hash)}）")
+    print(f"新快照 {new_rev} -> {new_hash[:12]}（{commit_subject(metadata_repo, new_hash)}）")
+    print(f"快照目录: {snapshot_root}")
+
+    groups = new_text_groups(old_snapshot, new_snapshot, include_prose=include_prose)
     report_groups(groups)
     values = [value for _, texts in groups for value in texts]
 
-    RAW_TEXT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    RAW_TEXT_PATH.write_text(
-        "".join(json.dumps(value, ensure_ascii=False) + "\n" for value in values),
-        encoding="utf-8",
-    )
-    print(f"原始新增文本已写入 {RAW_TEXT_PATH}，调整正则后可直接对照")
+    if raw_text_path is not None:
+        raw_content = "".join(json.dumps(value, ensure_ascii=False) + "\n" for value in values)
+        write_text_atomic(raw_text_path, raw_content)
+        print(f"原始新增文本已写入 {raw_text_path}，调整正则后可直接对照")
 
-    manual_values = manual_text_values()
-    npc_names = {
-        record["text"]
-        for line in arguments.npc_sources.read_text(encoding="utf-8").splitlines()
-        if (record := json.loads(line))["kind"] == "name"
-    }
-    sources = ", ".join(str(source) for source in MANUAL_TEXT_SOURCES)
-    print(f"手工词源 {len(manual_values)} 条（{sources}）")
-
-    old_lines = snapshot_entry_lines(old_snapshot)
-    known_entries = dictionary_entries()
+    old_lines = snapshot_entry_lines(old_snapshot, include_prose=include_prose)
+    known_entries: set[str] = set()
+    if dictionary_path is not None:
+        if dictionary_path.exists():
+            known_entries = load_dictionary_words(dictionary_path)
+        else:
+            print(f"找不到 {dictionary_path}，跳过已收录词条过滤")
     print(f"旧快照能切出词条行 {len(old_lines)} 条，词典已收录 {len(known_entries)} 条")
 
-    # 按新文本的原始顺序输出；差集用 set，只关心「这条行有没有出现过」
     words: list[str] = []
+    name_words: list[str] = []
+    prose_words: list[str] = []
     seen: set[str] = set()
+    seen_names: set[str] = set()
+    seen_prose: set[str] = set()
     stale = indexed = duplicated = 0
+
     for value in values:
-        for line in entry_lines(value["text"], value["kind"]):
+        kind = value["kind"]
+        for line in entry_lines(value["text"], kind):
             if line in old_lines:
                 stale += 1
             elif line in known_entries:
@@ -270,31 +225,166 @@ def main(argv: list[str] | None = None) -> None:
             else:
                 seen.add(line)
                 words.append(line)
-    print(
-        f"按行过滤：旧版本已有 {stale} 条，词典已收录 {indexed} 条，重复 {duplicated} 条"
+                if kind == "name":
+                    if line not in seen_names:
+                        seen_names.add(line)
+                        name_words.append(line)
+                elif line not in seen_prose:
+                    seen_prose.add(line)
+                    prose_words.append(line)
+
+    print(f"按行过滤：旧版本已有 {stale} 条，词典已收录 {indexed} 条，重复 {duplicated} 条")
+
+    # 若显式指定了手工词源，则走正文清洗链追加（不参与旧快照差集，仅跳过词典已有和重复）
+    if manual_sources:
+        manual_raw_lines: list[str] = []
+        for source in manual_sources:
+            manual_raw_lines.extend(
+                line.strip()
+                for line in source.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            )
+        cleaned_manual = [
+            entry
+            for text in manual_raw_lines
+            for entry in entry_lines(text, "prose")
+        ]
+        manual_added, manual_skipped, _ = deduplicate_lines(
+            cleaned_manual,
+            exclude=known_entries | seen,
+        )
+        words.extend(manual_added)
+        seen.update(manual_added)
+        source_labels = ", ".join(str(source) for source in manual_sources)
+        print(f"附加手工词源补充 {len(manual_added)} 条（跳过已有/重复 {manual_skipped} 条；{source_labels}）")
+
+    content = "".join(word + "\n" for word in words)
+    write_text_atomic(output_path, content)
+    over_limit = sum(1 for word in words if len(word) > 10)
+    print(f"去重后词条: {len(words)} 条（其中超过 10 字 {over_limit} 条），已写入 {output_path}")
+
+    names_output_path: Path | None = None
+    prose_output_path: Path | None = None
+    if split_kinds:
+        names_output_path = _kind_output_path(output_path, "names")
+        prose_output_path = _kind_output_path(output_path, "prose")
+        write_text_atomic(names_output_path, "".join(w + "\n" for w in name_words))
+        write_text_atomic(prose_output_path, "".join(w + "\n" for w in prose_words))
+        print(
+            f"分类输出：名称 {len(name_words)} 条 -> {names_output_path}；"
+            f"正文 {len(prose_words)} 条 -> {prose_output_path}"
+        )
+
+    return ExtractResult(
+        old_hash=old_hash,
+        new_hash=new_hash,
+        new_text_count=len(values),
+        words=words,
+        name_words=name_words,
+        prose_words=prose_words,
+        output_path=output_path,
+        names_output_path=names_output_path,
+        prose_output_path=prose_output_path,
     )
 
-    # 手工词源是强制收录，不参与旧行差集，只跳过词典里已经有的
-    manual_added = manual_skipped = 0
-    for value in manual_values:
-        for line in entry_lines(value, "name" if value in npc_names else "prose"):
-            if line in known_entries:
-                manual_skipped += 1
-            elif line in seen:
-                continue
-            else:
-                seen.add(line)
-                words.append(line)
-                manual_added += 1
-    print(f"手工词源补充 {manual_added} 条（已在词典 {manual_skipped} 条）")
 
-    protection, _ = build_sources(
-        new_snapshot, arguments.npc_sources, known_entries | set(words), revision=new_hash,
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="按两个 commit 的 Snap.Metadata 快照提取新增词条（不依赖 NPC 数据）"
     )
-    write_sources(SOURCE_OUTPUT_PATH, protection)
-    OUTPUT_PATH.write_text("\n".join(words) + "\n", encoding="utf-8")
-    print(f"去重后词条: {len(words)} 条，已写入 {OUTPUT_PATH}")
-    print(f"候选文件：{OUTPUT_PATH}；可用 update_dictionary.py --candidates 继续批量整理")
+    parser.add_argument(
+        "revs",
+        nargs="*",
+        metavar="REV",
+        help="旧、新两个 commit id；省略时读 ReadMe.md 里的 `git diff <old>..<new>`",
+    )
+    parser.add_argument(
+        "--rebuild",
+        action="store_true",
+        help="删掉缓存，重新解包两次快照",
+    )
+    parser.add_argument(
+        "--metadata",
+        type=Path,
+        default=Path(os.environ.get("SNAP_METADATA_PATH", DEFAULT_METADATA_PATH)),
+        help="Snap.Metadata 克隆的位置，默认取 SNAP_METADATA_PATH 或 ../Snap.Metadata",
+    )
+    parser.add_argument(
+        "--dictionary",
+        type=Path,
+        default=DEFAULT_DICTIONARY_PATH,
+        help="用于去重的现有词库路径（默认 yuanshen.dict.yaml）",
+    )
+    parser.add_argument(
+        "--no-dict-filter",
+        action="store_true",
+        help="不过滤 yuanshen.dict.yaml 中已收录的词条",
+    )
+    parser.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT_PATH,
+        help="候选词表输出路径（默认 after_del.txt）",
+    )
+    parser.add_argument(
+        "--raw-output",
+        type=Path,
+        default=DEFAULT_RAW_TEXT_PATH,
+        help="原始新增文本 JSONL 输出路径（默认 .cache/new_texts.jsonl）",
+    )
+    parser.add_argument(
+        "--snapshots",
+        type=Path,
+        default=DEFAULT_SNAPSHOT_ROOT,
+        help="快照解包缓存目录（默认 .snapshots）",
+    )
+    parser.add_argument(
+        "--names-only",
+        action="store_true",
+        help="只提取命名字段（角色、技能、武器、物品、成就标题、家具名等），跳过剧情与描述正文",
+    )
+    parser.add_argument(
+        "--split-kinds",
+        action="store_true",
+        help="额外按类别分别输出 <输出名>.names.txt 与 <输出名>.prose.txt",
+    )
+    parser.add_argument(
+        "--manual",
+        type=Path,
+        action="append",
+        default=[],
+        help="可选：额外追加的手工词源文件（可多次指定）",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = build_parser()
+    arguments = parser.parse_args(argv)
+    if len(arguments.revs) == 2:
+        old_rev, new_rev = arguments.revs
+    elif not arguments.revs:
+        old_rev, new_rev = commit_range()
+    else:
+        parser.error("要么给两个 commit id，要么一个都不给（改为读 ReadMe.md）")
+
+    try:
+        extract_metadata(
+            old_rev,
+            new_rev,
+            metadata_repo=arguments.metadata,
+            dictionary_path=None if arguments.no_dict_filter else arguments.dictionary,
+            output_path=arguments.output,
+            snapshot_root=arguments.snapshots,
+            raw_text_path=arguments.raw_output,
+            rebuild=arguments.rebuild,
+            include_prose=not arguments.names_only,
+            split_kinds=arguments.split_kinds,
+            manual_sources=arguments.manual,
+        )
+    except ValueError as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":

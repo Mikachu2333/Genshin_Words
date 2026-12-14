@@ -1,4 +1,4 @@
-"""每个 JSON 文件从哪些字段取游戏文本。
+"""每个 JSON 文件从哪些字段取游戏文本，并按命名字段与普通正文分类。
 
 键是相对 `Genshin/CHS` 的文件路径 glob，值是字段表达式：
 
@@ -10,6 +10,14 @@
 图标名、时间、版本号、内部 ID 这类字段本来就不该进词典。
 改动这张表后需要重跑 `extract_words.py`；快照可以直接复用，不必加 `--rebuild`。
 """
+
+from collections.abc import Iterator
+import json
+from pathlib import Path
+import re
+from typing import Any
+
+TOKENS = re.compile(r"[^.\[\]]+|\[\]")
 
 # 角色文件的字段在 120 多个 ID 文件之间共用一份，单独抽出来
 AVATAR_TEXT_FIELDS: tuple[str, ...] = (
@@ -115,3 +123,90 @@ TEXT_FIELDS: dict[str, tuple[str, ...]] = {
         "[].Affix.Descriptions[].Description",
     ),
 }
+
+# 名称字段：提取时保留完整名称（仅移除排版引号与标记），不按正文对白规则切碎
+NAME_FIELDS: dict[str, tuple[str, ...]] = {
+    "Achievement.json": ("[].Title",),
+    "AchievementGoal.json": ("[].Name",),
+    "Chapter.json": ("[].Title", "[].ImageTitle"),
+    "DisplayItem.json": ("[].Name",),
+    "Furniture.json": ("[].Name",),
+    "FurnitureSuite.json": ("[].Name",),
+    "FurnitureType.json": ("[].Name", "[].Name2"),
+    "GachaEvent.json": ("[].Name",),
+    "HardChallengeSchedule.json": ("[].Name",),
+    "HyperLinkName.json": ("[].Name",),
+    "Material.json": ("[].Name",),
+    "Monster.json": ("[].Name", "[].Title", "[].Affixes[]"),
+    "NameCard.json": ("[].Name",),
+    "ProfilePicture.json": ("[].Name",),
+    "Reliquary.json": ("[].Name",),
+    "ReliquarySet.json": ("[].Name",),
+    "TowerLevel.json": (
+        "[].FirstGadget.Name",
+        "[].SecondGadget.Name",
+        "[].FirstWaves[].Monsters[].Affixes[].Name",
+        "[].SecondWaves[].Monsters[].Affixes[].Name",
+    ),
+    "TowerSchedule.json": ("[].BuffName",),
+    "Weapon.json": ("[].Name", "[].Affix.Name"),
+}
+
+AVATAR_NAMES: frozenset[str] = frozenset(
+    field for field in AVATAR_TEXT_FIELDS if field == "Name" or field.endswith(".Name")
+) | frozenset(
+    {
+        "FetterInfo.Title",
+        "FetterInfo.Native",
+        "FetterInfo.ConstellationBefore",
+        "FetterInfo.ConstellationAfter",
+    }
+)
+
+
+def field_kind(relative: str, expression: str) -> str:
+    """区分命名字段（name）与描述/故事等正文（prose）。"""
+    if relative.startswith("Avatar/"):
+        return "name" if expression in AVATAR_NAMES else "prose"
+    if expression in NAME_FIELDS.get(relative, ()):
+        return "name"
+    return "prose"
+
+
+def field_values(node: Any, expression: str) -> Iterator[tuple[str, str]]:
+    """返回值及具体数组下标，方便定位原始记录。"""
+
+    def walk(value: Any, tokens: list[str], location: str) -> Iterator[tuple[str, str]]:
+        if not tokens:
+            if isinstance(value, str) and value.strip():
+                yield value, location
+            return
+        head, *tail = tokens
+        if head == "[]" and isinstance(value, list):
+            for index, item in enumerate(value):
+                yield from walk(item, tail, f"{location}[{index}]")
+        elif head == "*" and isinstance(value, dict):
+            for key, item in value.items():
+                yield from walk(item, tail, f"{location}.{key}")
+        elif isinstance(value, dict) and head in value:
+            yield from walk(value[head], tail, f"{location}.{head}")
+
+    yield from walk(node, TOKENS.findall(expression), "$")
+
+
+def metadata_records(metadata: Path) -> Iterator[tuple[str, str, str]]:
+    """遍历 Snap.Metadata 快照目录，产出 (text, kind, source_location)。"""
+    root = metadata / "Genshin" / "CHS"
+    if not root.is_dir():
+        raise ValueError(f"找不到元数据目录：{root}")
+    for pattern, fields in TEXT_FIELDS.items():
+        paths = sorted(root.glob(pattern))
+        if not paths:
+            raise ValueError(f"元数据文件缺失：{root / pattern}")
+        for path in paths:
+            relative = path.relative_to(root).as_posix()
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for expression in fields:
+                kind = field_kind(relative, expression)
+                for text, location in field_values(data, expression):
+                    yield text, kind, f"Snap.Metadata/{relative}:{location}"
