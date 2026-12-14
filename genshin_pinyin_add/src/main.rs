@@ -14,7 +14,7 @@ use std::{
 use tempfile::NamedTempFile;
 
 const OUTPUT_FILE_NAME: &str = "yuanshen_fcitx5.txt";
-const GENERATED_ENTRY_WEIGHT: &str = "100";
+const GENERATED_ENTRY_WEIGHT: &str = "1";
 const COMMON_READINGS_PER_CHARACTER: usize = 2;
 // Keep readings with at least this percentage of the character's highest weight.
 // Set 0 to admit all weighted readings before applying the two-reading cap.

@@ -1,5 +1,5 @@
 # Character pinyin weights, sorted by weight within each character.
-# Source: https://github.com/iDvel/rime-ice/blob/927e1cf1d3eeb9bf4be85e3f684dba4dd485b6f6/cn_dicts/8105.dict.yaml
+# Source: https://github.com/iDvel/rime-ice/blob/31ab2d1b4d0b12e94ec7346d9994998c4b02ff25/cn_dicts/8105.dict.yaml
 # Source SHA-256: 1f9a42b91dea6982baee2551981780271aeffd78876662b9c9f324e56b37b120
 # License: GPL-3.0; see LICENSE.rime-ice.
 # Fields: character<TAB>toneless pinyin<TAB>weight
