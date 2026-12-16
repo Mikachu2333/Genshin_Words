@@ -1,6 +1,12 @@
-"""词库分步处理入口：各步骤完全独立，可单独执行而不触发其他环节。
+"""词库更新入口：直接运行按顶部 4 个 commit 常量一键生成 after_del.txt；也支持独立分步执行。
+
+默认行为（直接运行 `python update_dictionary.py`）：
+- 等价于 `prepare` 子命令：按顶部常量读取 Snap.Metadata 与 animegamedata2 (Genshin_NPC_DATA)
+  的旧、新提交，合并清洗并提前相对 yuanshen.dict.yaml 去重，输出到 after_del.txt。
+- 不会自动执行 merge；请手工审校 after_del.txt 后再手动运行 `python merge.py`。
 
 子命令：
+- prepare          一键提取 Snap.Metadata + Genshin_NPC_DATA 并相对词库去重输出 after_del.txt（默认）
 - clean            对任意单个或多个词表文件（如 final_npc.txt）执行正则清洗与去重
 - extract-metadata 仅从 Snap.Metadata 两个 commit 提取增量词条
 - extract-npc      仅从 Genshin_NPC_DATA 提取增量并做正则清洗与去重
@@ -29,6 +35,17 @@ import extract_words
 import merge as merge_module
 from replace_self import clean_text_lines
 
+# ==============================================================================
+# 一键更新配置：填入 4 个 commit id 后，直接运行 `python update_dictionary.py`
+# 即可同步提取 Snap.Metadata 与 animegamedata2 (Genshin_NPC_DATA) 的增量，
+# 提前相对 yuanshen.dict.yaml 及相互之间去重并写入 after_del.txt（不自动 merge）。
+# 如只需提取单侧来源，可将另一侧的两个常量同时留空 ""。
+# ==============================================================================
+SNAP_OLD_COMMIT = "2a835bc5a438"
+SNAP_NEW_COMMIT = "0487b197a2b2"
+ANIME_OLD_COMMIT = "a311cd77d7da"
+ANIME_NEW_COMMIT = "663f2f3ea151"
+
 
 @dataclass(frozen=True)
 class CleanResult:
@@ -40,6 +57,15 @@ class CleanResult:
     words: list[str]
     output_path: Path
     over_length_path: Path | None = None
+
+
+@dataclass(frozen=True)
+class PrepareResult:
+    output_path: Path
+    words: list[str]
+    metadata_result: extract_words.ExtractResult | None = None
+    npc_result: CleanResult | None = None
+    npc_raw_path: Path | None = None
 
 
 def clean_files(
@@ -140,6 +166,37 @@ def default_clean_output(input_path: Path) -> Path:
     return input_path.with_name(f"{input_path.stem}.cleaned{suffix}")
 
 
+def _build_npc_file(
+    before_rev: str,
+    after_rev: str,
+    *,
+    npc_project: Path,
+    npc_repo: Path,
+    work_dir: Path,
+) -> Path:
+    build_script = npc_project / "build.py"
+    if not build_script.is_file():
+        raise ValueError(f"找不到 NPC 提取脚本：{build_script}")
+    work_dir.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            sys.executable,
+            str(build_script),
+            before_rev,
+            after_rev,
+            "--repo",
+            str(npc_repo),
+            "--output",
+            str(work_dir),
+        ],
+        check=True,
+    )
+    output_file = work_dir / "final_npc.txt"
+    if not output_file.is_file():
+        raise ValueError(f"NPC 提取脚本未生成预期文件：{output_file}")
+    return output_file
+
+
 def run_npc_extract(
     before_rev: str | None,
     after_rev: str | None,
@@ -159,24 +216,13 @@ def run_npc_extract(
     else:
         if not before_rev or not after_rev:
             raise ValueError("需要提供 GenshinData 的旧、新两个 commit，或使用 --from-file 指定现有文件")
-        build_script = npc_project / "build.py"
-        if not build_script.is_file():
-            raise ValueError(f"找不到 NPC 提取脚本：{build_script}")
-        work_dir.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            [
-                sys.executable,
-                str(build_script),
-                before_rev,
-                after_rev,
-                "--repo",
-                str(npc_repo),
-                "--output",
-                str(work_dir),
-            ],
-            check=True,
+        source_file = _build_npc_file(
+            before_rev,
+            after_rev,
+            npc_project=npc_project,
+            npc_repo=npc_repo,
+            work_dir=work_dir,
         )
-        source_file = work_dir / "final_npc.txt"
     return clean_files(
         [source_file],
         output_path=output_path,
@@ -187,12 +233,196 @@ def run_npc_extract(
     )
 
 
+def prepare_candidates(
+    *,
+    snap_old: str | None = None,
+    snap_new: str | None = None,
+    anime_old: str | None = None,
+    anime_new: str | None = None,
+    metadata_repo: Path | None = None,
+    npc_project: Path = BASE_DIR.parent / "Genshin_NPC_DATA",
+    npc_repo: Path = BASE_DIR.parent / "animegamedata2",
+    work_dir: Path = BASE_DIR / ".cache" / "npc",
+    dictionary_path: Path | None = DEFAULT_DICTIONARY_PATH,
+    output_path: Path = extract_words.DEFAULT_OUTPUT_PATH,
+    snapshot_root: Path = extract_words.DEFAULT_SNAPSHOT_ROOT,
+    raw_text_path: Path | None = extract_words.DEFAULT_RAW_TEXT_PATH,
+    rebuild: bool = False,
+    include_prose: bool = True,
+    split_kinds: bool = False,
+) -> PrepareResult:
+    """一键提取 Snap.Metadata 与 Genshin_NPC_DATA 增量，相对词库去重并写入候选文件。"""
+    resolved_snap_old = (SNAP_OLD_COMMIT if snap_old is None else snap_old).strip()
+    resolved_snap_new = (SNAP_NEW_COMMIT if snap_new is None else snap_new).strip()
+    resolved_anime_old = (ANIME_OLD_COMMIT if anime_old is None else anime_old).strip()
+    resolved_anime_new = (ANIME_NEW_COMMIT if anime_new is None else anime_new).strip()
+
+    has_snap = bool(resolved_snap_old or resolved_snap_new)
+    if has_snap and not (resolved_snap_old and resolved_snap_new):
+        raise ValueError("Snap.Metadata 需要同时填写旧、新两个 commit id（或同时留空以跳过）")
+
+    has_anime = bool(resolved_anime_old or resolved_anime_new)
+    if has_anime and not (resolved_anime_old and resolved_anime_new):
+        raise ValueError("animegamedata2 (GenshinData) 需要同时填写旧、新两个 commit id（或同时留空以跳过）")
+
+    if not has_snap and not has_anime:
+        raise ValueError(
+            "请至少填写一组 commit id（update_dictionary.py 顶部的 SNAP_* 或 ANIME_* 常量）"
+        )
+
+    resolved_metadata = metadata_repo or Path(
+        os.environ.get("SNAP_METADATA_PATH", extract_words.DEFAULT_METADATA_PATH)
+    )
+
+    if has_snap:
+        npc_raw_path: Path | None = None
+        manual_sources: tuple[Path, ...] = ()
+        if has_anime:
+            npc_raw_path = _build_npc_file(
+                resolved_anime_old,
+                resolved_anime_new,
+                npc_project=npc_project,
+                npc_repo=npc_repo,
+                work_dir=work_dir,
+            )
+            manual_sources = (npc_raw_path,)
+
+        meta_result = extract_words.extract_metadata(
+            resolved_snap_old,
+            resolved_snap_new,
+            metadata_repo=resolved_metadata,
+            dictionary_path=dictionary_path,
+            output_path=output_path,
+            snapshot_root=snapshot_root,
+            raw_text_path=raw_text_path,
+            rebuild=rebuild,
+            include_prose=include_prose,
+            split_kinds=split_kinds,
+            manual_sources=manual_sources,
+        )
+        print(f"人工审校 {meta_result.output_path} 后，请手动运行：python merge.py")
+        return PrepareResult(
+            output_path=meta_result.output_path,
+            words=meta_result.words,
+            metadata_result=meta_result,
+            npc_raw_path=npc_raw_path,
+        )
+
+    npc_result = run_npc_extract(
+        resolved_anime_old,
+        resolved_anime_new,
+        npc_project=npc_project,
+        npc_repo=npc_repo,
+        work_dir=work_dir,
+        output_path=output_path,
+        dictionary_path=dictionary_path,
+    )
+    print(f"人工审校 {npc_result.output_path} 后，请手动运行：python merge.py")
+    return PrepareResult(
+        output_path=npc_result.output_path,
+        words=npc_result.words,
+        npc_result=npc_result,
+        npc_raw_path=work_dir / "final_npc.txt",
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    # 0. prepare：默认一键提取 Snap.Metadata + Genshin_NPC_DATA -> after_del.txt
+    prepare_parser = subparsers.add_parser(
+        "prepare",
+        help="一键提取 Snap.Metadata 与 Genshin_NPC_DATA 增量并相对词库去重输出 after_del.txt（直接运行默认执行）",
+    )
+    prepare_parser.add_argument(
+        "--snap-old",
+        default=None,
+        help="覆盖顶部常量 SNAP_OLD_COMMIT（传空字符串可跳过 Snap.Metadata）",
+    )
+    prepare_parser.add_argument(
+        "--snap-new",
+        default=None,
+        help="覆盖顶部常量 SNAP_NEW_COMMIT（传空字符串可跳过 Snap.Metadata）",
+    )
+    prepare_parser.add_argument(
+        "--anime-old",
+        default=None,
+        help="覆盖顶部常量 ANIME_OLD_COMMIT（传空字符串可跳过 Genshin_NPC_DATA）",
+    )
+    prepare_parser.add_argument(
+        "--anime-new",
+        default=None,
+        help="覆盖顶部常量 ANIME_NEW_COMMIT（传空字符串可跳过 Genshin_NPC_DATA）",
+    )
+    prepare_parser.add_argument(
+        "--metadata",
+        type=Path,
+        default=Path(os.environ.get("SNAP_METADATA_PATH", extract_words.DEFAULT_METADATA_PATH)),
+        help="Snap.Metadata 本地仓库路径（默认 ../Snap.Metadata）",
+    )
+    prepare_parser.add_argument(
+        "--npc-project",
+        type=Path,
+        default=BASE_DIR.parent / "Genshin_NPC_DATA",
+        help="Genshin_NPC_DATA 仓库路径（默认 ../Genshin_NPC_DATA）",
+    )
+    prepare_parser.add_argument(
+        "--npc-repo",
+        type=Path,
+        default=BASE_DIR.parent / "animegamedata2",
+        help="GenshinData 仓库路径（默认 ../animegamedata2）",
+    )
+    prepare_parser.add_argument(
+        "--work-dir",
+        type=Path,
+        default=BASE_DIR / ".cache" / "npc",
+        help="build.py 中间输出目录（默认 .cache/npc）",
+    )
+    prepare_parser.add_argument(
+        "--dictionary",
+        type=Path,
+        default=DEFAULT_DICTIONARY_PATH,
+        help="用于去重的现有词库（默认 yuanshen.dict.yaml）",
+    )
+    prepare_parser.add_argument(
+        "--no-dict-filter",
+        action="store_true",
+        help="不过滤 yuanshen.dict.yaml 中已收录的词条",
+    )
+    prepare_parser.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=extract_words.DEFAULT_OUTPUT_PATH,
+        help="候选词表输出路径（默认 after_del.txt）",
+    )
+    prepare_parser.add_argument(
+        "--raw-output",
+        type=Path,
+        default=extract_words.DEFAULT_RAW_TEXT_PATH,
+        help="原始新增文本 JSONL 路径（默认 .cache/new_texts.jsonl）",
+    )
+    prepare_parser.add_argument(
+        "--snapshots",
+        type=Path,
+        default=extract_words.DEFAULT_SNAPSHOT_ROOT,
+        help="快照缓存目录（默认 .snapshots）",
+    )
+    prepare_parser.add_argument("--rebuild", action="store_true", help="重新解包快照")
+    prepare_parser.add_argument(
+        "--names-only",
+        action="store_true",
+        help="Snap.Metadata 只提取命名字段，跳过剧情对话与长描述正文",
+    )
+    prepare_parser.add_argument(
+        "--split-kinds",
+        action="store_true",
+        help="额外输出 <输出名>.names.txt 与 <输出名>.prose.txt 便于分类审校",
+    )
 
     # 1. clean：单文件/多文件正则清洗 + 去重
     clean_parser = subparsers.add_parser(
@@ -436,9 +666,34 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> None:
     parser = build_parser()
-    options = parser.parse_args(argv)
+    effective_argv = list(sys.argv[1:] if argv is None else argv)
+    if not effective_argv or (
+        effective_argv[0].startswith("-") and effective_argv[0] not in ("-h", "--help")
+    ):
+        effective_argv = ["prepare", *effective_argv]
+    options = parser.parse_args(effective_argv)
 
     try:
+        if options.command == "prepare":
+            prepare_candidates(
+                snap_old=options.snap_old,
+                snap_new=options.snap_new,
+                anime_old=options.anime_old,
+                anime_new=options.anime_new,
+                metadata_repo=options.metadata,
+                npc_project=options.npc_project,
+                npc_repo=options.npc_repo,
+                work_dir=options.work_dir,
+                dictionary_path=None if options.no_dict_filter else options.dictionary,
+                output_path=options.output,
+                snapshot_root=options.snapshots,
+                raw_text_path=options.raw_output,
+                rebuild=options.rebuild,
+                include_prose=not options.names_only,
+                split_kinds=options.split_kinds,
+            )
+            return
+
         if options.command == "clean":
             if options.in_place and options.output is not None:
                 parser.error("--in-place 与 --output 不能同时使用")

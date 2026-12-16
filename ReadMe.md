@@ -9,7 +9,7 @@
 
 两个文件从同一份 Rime 源词库生成。手工注音与多音词的不同读音分别保留。
 
-## 分步更新流程
+## 更新流程
 
 需要 Python 3.12 及以上、Git、本项目的两个拼音程序，以及本地数据源：
 
@@ -19,7 +19,34 @@
 | Genshin_NPC_DATA | 导出 NPC、地点、称号、任务等词源 | `../Genshin_NPC_DATA` |
 | GenshinData | NPC 提取程序读取的原始表与 TextMap | `../animegamedata2` |
 
-`update_dictionary.py` 提供四个完全独立的子命令，每个步骤只做自己的工作，不会顺带触发其他仓库或改动正式词库。
+### 默认一键提取到 `after_del.txt`
+
+打开 `update_dictionary.py`，在文件顶部修改 4 个 commit id 常量（留空某一组可跳过对应来源）：
+
+```python
+SNAP_OLD_COMMIT = "5e1637c5169f"
+SNAP_NEW_COMMIT = "d9252d4f44c7"
+ANIME_OLD_COMMIT = "d54f6f0d42"
+ANIME_NEW_COMMIT = "a311cd77d7"
+```
+
+保存后直接运行（默认走 `prepare` 子命令）：
+
+```powershell
+python update_dictionary.py
+```
+
+脚本会依次从 `Genshin_NPC_DATA` 和 `Snap.Metadata` 提取版本增量、清洗并合并，**提前相对 `yuanshen.dict.yaml` 及两份来源之间去重**后写入 `after_del.txt`，不会改动正式词库。常用可选参数可直接附在命令后（例如 `--names-only`、`--split-kinds`、`--rebuild`）。
+
+人工修正完 `after_del.txt` 后，手动运行合并：
+
+```powershell
+python merge.py
+```
+
+### 分步子命令
+
+`update_dictionary.py` 同时提供四个独立子命令（加上默认的 `prepare`），每个步骤只做自己的工作，不会顺带触发其他仓库或改动正式词库。
 
 ### 1. 单独清洗任意词表（正则 + 去重）
 
@@ -101,7 +128,7 @@ python merge.py --no-append   # 仅校验、去重并重新排序/同步 Fcitx5
 | `text_fields.py` | `Snap.Metadata` 字段映射表及命名/正文分类 |
 | `extract_words.py` | `Snap.Metadata` 快照解包与增量提取 |
 | `merge.py` | 合并词表、词长检查与双输入法词库原子发布 |
-| `update_dictionary.py` | 统一分步 CLI（`clean` / `extract-metadata` / `extract-npc` / `merge`） |
+| `update_dictionary.py` | 一键入口（默认 `prepare`）与分步 CLI（`clean` / `extract-metadata` / `extract-npc` / `merge`） |
 
 历史清理记录保存在 `reports/` 目录。
 

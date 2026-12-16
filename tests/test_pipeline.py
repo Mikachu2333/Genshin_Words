@@ -293,6 +293,168 @@ class StandaloneCleanTests(unittest.TestCase):
             self.assertEqual(out.read_text(encoding="utf-8").splitlines(), ["天理", "阿斯莫代"])
 
 
+class DefaultPrepareEntryTests(unittest.TestCase):
+    def test_main_without_args_runs_prepare_with_constants_and_dedups_against_dict(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fake_meta_repo = root / "Snap.Metadata"
+            (fake_meta_repo / ".git").mkdir(parents=True)
+            fake_npc_project = root / "Genshin_NPC_DATA"
+            fake_npc_project.mkdir()
+            (fake_npc_project / "build.py").write_text("# stub\n", encoding="utf-8")
+            fake_npc_repo = root / "animegamedata2"
+            fake_npc_repo.mkdir()
+            work_dir = root / "npc_work"
+
+            dictionary = root / "yuanshen.dict.yaml"
+            dictionary.write_text("---\nname: test\n...\n已有词条\n已有角色\n", encoding="utf-8")
+            dict_before = dictionary.read_bytes()
+            output_file = root / "after_del.txt"
+
+            old_records = [("旧专名", "name", "Material.json:$[0].Name")]
+            new_records = [
+                *old_records,
+                ("已有词条", "name", "Material.json:$[1].Name"),
+                ("「慈爱」的教导", "name", "Material.json:$[2].Name"),
+                ("温妮莎", "name", "Material.json:$[3].Name"),
+            ]
+
+            def fake_snapshot(_repo, rev, _root, rebuild=False):
+                return (f"{rev}000000000000", root / rev)
+
+            def fake_metadata(snapshot):
+                return old_records if snapshot.name == "snap_old_1" else new_records
+
+            npc_calls = []
+
+            def fake_npc_subprocess(cmd, check):
+                npc_calls.append(cmd)
+                out_idx = cmd.index("--output") + 1
+                npc_out = Path(cmd[out_idx]) / "final_npc.txt"
+                npc_out.write_text(
+                    "已有角色\n温妮莎\n莫罗佐娃\n莫罗佐娃\n「阿斯莫代」\n",
+                    encoding="utf-8",
+                )
+
+            with (
+                patch.object(update_dictionary, "SNAP_OLD_COMMIT", "snap_old_1"),
+                patch.object(update_dictionary, "SNAP_NEW_COMMIT", "snap_new_2"),
+                patch.object(update_dictionary, "ANIME_OLD_COMMIT", "anime_old_3"),
+                patch.object(update_dictionary, "ANIME_NEW_COMMIT", "anime_new_4"),
+                patch.object(update_dictionary, "DEFAULT_DICTIONARY_PATH", dictionary),
+                patch.object(extract_words, "DEFAULT_METADATA_PATH", fake_meta_repo),
+                patch.object(extract_words, "DEFAULT_OUTPUT_PATH", output_file),
+                patch.object(extract_words, "DEFAULT_RAW_TEXT_PATH", root / "new_texts.jsonl"),
+                patch.object(extract_words, "DEFAULT_SNAPSHOT_ROOT", root / ".snapshots"),
+                patch.object(update_dictionary, "BASE_DIR", root / "fake_base"),
+                patch("update_dictionary.subprocess.run", side_effect=fake_npc_subprocess),
+                patch("extract_words.extract_snapshot", side_effect=fake_snapshot),
+                patch("extract_words.commit_subject", return_value="test commit"),
+                patch("extract_words.metadata_records", side_effect=fake_metadata),
+                patch("update_dictionary.merge_module.merge") as mock_merge,
+            ):
+                # 无参数直接运行，等价于 `python update_dictionary.py`
+                update_dictionary.main([])
+
+            mock_merge.assert_not_called()
+            self.assertEqual(dictionary.read_bytes(), dict_before)
+            self.assertEqual(len(npc_calls), 1)
+            self.assertIn("anime_old_3", npc_calls[0])
+            self.assertIn("anime_new_4", npc_calls[0])
+            # 词典已有的“已有词条”“已有角色”均被过滤；两源重叠的“温妮莎”与 NPC 内部重复的“莫罗佐娃”仅保留一条
+            self.assertEqual(
+                output_file.read_text(encoding="utf-8").splitlines(),
+                ["慈爱的教导", "温妮莎", "莫罗佐娃", "阿斯莫代"],
+            )
+
+    def test_main_with_prepare_flags_directly_routes_to_prepare(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fake_meta_repo = root / "Snap.Metadata"
+            (fake_meta_repo / ".git").mkdir(parents=True)
+            dictionary = root / "yuanshen.dict.yaml"
+            dictionary.write_text("---\nname: test\n...\n已有词条\n", encoding="utf-8")
+            output_file = root / "custom_after_del.txt"
+
+            old_records = []
+            new_records = [
+                ("「慈爱」的教导", "name", "Material.json:$[0].Name"),
+                ("这是一段剧情对白，包含「新秘密」", "prose", "Avatar/1.json:$.FetterInfo.Fetters[0].Context"),
+            ]
+
+            def fake_snapshot(_repo, rev, _root, rebuild=False):
+                return (f"{rev}000000000000", root / rev)
+
+            def fake_metadata(snapshot):
+                return old_records if snapshot.name == "s1" else new_records
+
+            with (
+                patch.object(update_dictionary, "SNAP_OLD_COMMIT", "s1"),
+                patch.object(update_dictionary, "SNAP_NEW_COMMIT", "s2"),
+                patch.object(update_dictionary, "ANIME_OLD_COMMIT", ""),
+                patch.object(update_dictionary, "ANIME_NEW_COMMIT", ""),
+                patch("update_dictionary.subprocess.run") as mock_run,
+                patch("extract_words.extract_snapshot", side_effect=fake_snapshot),
+                patch("extract_words.commit_subject", return_value="test commit"),
+                patch("extract_words.metadata_records", side_effect=fake_metadata),
+            ):
+                update_dictionary.main(
+                    [
+                        "--names-only",
+                        "--metadata",
+                        str(fake_meta_repo),
+                        "--dictionary",
+                        str(dictionary),
+                        "-o",
+                        str(output_file),
+                        "--raw-output",
+                        str(root / "raw.jsonl"),
+                        "--snapshots",
+                        str(root / ".snapshots"),
+                    ]
+                )
+
+            mock_run.assert_not_called()
+            self.assertEqual(output_file.read_text(encoding="utf-8").splitlines(), ["慈爱的教导"])
+
+    def test_prepare_anime_only_and_validation_errors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fake_npc_project = root / "Genshin_NPC_DATA"
+            fake_npc_project.mkdir()
+            (fake_npc_project / "build.py").write_text("# stub\n", encoding="utf-8")
+            dictionary = root / "yuanshen.dict.yaml"
+            dictionary.write_text("---\nname: test\n...\n天理\n", encoding="utf-8")
+            output_file = root / "after_del.txt"
+
+            def fake_npc_subprocess(cmd, check):
+                out_idx = cmd.index("--output") + 1
+                (Path(cmd[out_idx]) / "final_npc.txt").write_text("天理\n「温妮莎」\n温妮莎\n", encoding="utf-8")
+
+            with patch("update_dictionary.subprocess.run", side_effect=fake_npc_subprocess):
+                res = update_dictionary.prepare_candidates(
+                    snap_old="",
+                    snap_new="",
+                    anime_old="a1",
+                    anime_new="a2",
+                    npc_project=fake_npc_project,
+                    npc_repo=root / "animegamedata2",
+                    work_dir=root / "npc_work",
+                    dictionary_path=dictionary,
+                    output_path=output_file,
+                )
+            self.assertEqual(res.words, ["温妮莎"])
+            self.assertEqual(output_file.read_text(encoding="utf-8").splitlines(), ["温妮莎"])
+
+            # 只填半边或全空均报错
+            with self.assertRaises(ValueError):
+                update_dictionary.prepare_candidates(snap_old="s1", snap_new="", anime_old="", anime_new="")
+            with self.assertRaises(ValueError):
+                update_dictionary.prepare_candidates(snap_old="", snap_new="", anime_old="a1", anime_new="")
+            with self.assertRaises(ValueError):
+                update_dictionary.prepare_candidates(snap_old="", snap_new="", anime_old="", anime_new="")
+
+
 class MergeTests(unittest.TestCase):
     def test_generator_failure_does_not_overwrite_either_dictionary(self):
         with tempfile.TemporaryDirectory() as directory:

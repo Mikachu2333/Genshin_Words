@@ -249,14 +249,17 @@ def extract_metadata(
             for text in manual_raw_lines
             for entry in entry_lines(text, "prose")
         ]
-        manual_added, manual_skipped, _ = deduplicate_lines(
+        manual_added, manual_excluded, manual_duplicated = deduplicate_lines(
             cleaned_manual,
             exclude=known_entries | seen,
         )
         words.extend(manual_added)
         seen.update(manual_added)
         source_labels = ", ".join(str(source) for source in manual_sources)
-        print(f"附加手工词源补充 {len(manual_added)} 条（跳过已有/重复 {manual_skipped} 条；{source_labels}）")
+        print(
+            f"附加手工词源补充 {len(manual_added)} 条"
+            f"（排除已有 {manual_excluded} 条，去重 {manual_duplicated} 条；{source_labels}）"
+        )
 
     content = "".join(word + "\n" for word in words)
     write_text_atomic(output_path, content)
