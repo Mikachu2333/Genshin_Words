@@ -43,8 +43,8 @@ from replace_self import clean_text_lines
 # ==============================================================================
 SNAP_OLD_COMMIT = "2a835bc5a438"
 SNAP_NEW_COMMIT = "0487b197a2b2"
-ANIME_OLD_COMMIT = "a311cd77d7da"
-ANIME_NEW_COMMIT = "663f2f3ea151"
+ANIME_OLD_COMMIT = "663f2f3ea1"
+ANIME_NEW_COMMIT = "6e217d1791"
 
 
 @dataclass(frozen=True)
