@@ -1,6 +1,6 @@
 ---
 name: yuanshen
-version: "7.3(0) | 2026.12.16 10:34"
+version: "7.3(1) | 2026.12.20 22:18"
 sort: original
 use_preset_vocabulary: false
 ...
@@ -496,6 +496,7 @@ use_preset_vocabulary: false
 暗夜呢喃
 暗夜英雄
 暗夜英雄的不在场证明
+暗影蠢动之地
 暗影重重
 暗渊之获
 安与玛丽安
@@ -838,6 +839,7 @@ use_preset_vocabulary: false
 白沙皇
 白山的馈赐
 摆设
+摆设商店
 摆设套装图纸
 摆设图纸
 百识
@@ -1025,6 +1027,7 @@ use_preset_vocabulary: false
 薄红榴璃
 薄红榴璃散千瓣
 薄红蟹
+暴击抗性
 暴击率
 饱经风雨的竹制围篱
 暴击伤害
@@ -1158,6 +1161,7 @@ use_preset_vocabulary: false
 贝海姆
 贝哈姆
 被灰烬掩埋的城市
+北疆守望
 碑碣的记录
 北境秘史
 北境子民诸世系
@@ -1222,6 +1226,7 @@ use_preset_vocabulary: false
 备用部件
 备用方案
 备战的兵器工坊
+被占领的旧地
 北之泪
 杯中遥吟之歌
 杯装之诗
@@ -1469,6 +1474,7 @@ use_preset_vocabulary: false
 冰神像
 冰深渊法师
 冰史莱姆
+冰蚀霜侵之处
 冰霜崩破
 冰霜精灵
 冰霜骗骗花
@@ -1502,6 +1508,7 @@ use_preset_vocabulary: false
 冰元素抗性
 冰元素喷罐
 冰元素伤害
+冰元素伤害加成
 冰原行动情报
 冰渊之心
 冰与苍星的圣都
@@ -1944,6 +1951,7 @@ use_preset_vocabulary: false
 苍天清风之翼
 苍铁诘晨树
 苍铁平午树
+餐馆
 残光将终
 苍纹角杯
 苍纹暮暮羊
@@ -2056,6 +2064,7 @@ use_preset_vocabulary: false
 草元素晶片
 草元素抗性
 草元素伤害
+草元素伤害加成
 草长枪
 草之灵蛇
 草之灵蛇厄灵
@@ -2195,6 +2204,7 @@ use_preset_vocabulary: false
 朝气盒饭
 朝起鹤云
 超燃灯
+潮湿
 潮湿状态
 潮水啊
 朝向所想之路
@@ -2258,6 +2268,7 @@ use_preset_vocabulary: false
 沉甸甸的干草
 沉甸甸的干草卷
 沉底了
+尘封的荒墟
 晨风拭惬气
 晨风之诗
 乘白凤兮翦雾縠
@@ -2792,6 +2803,7 @@ use_preset_vocabulary: false
 赐福小屋
 磁化荆棘
 慈惠仁心
+此间之光
 辞拒杜康吼彩霞
 此刻与未来
 刺葵木
@@ -3115,6 +3127,7 @@ use_preset_vocabulary: false
 稻妻
 稻妻八重堂
 稻妻城
+稻妻钓鱼协会
 稻妻地灵龛之钥
 稻妻工坊
 稻妻秘见录
@@ -3415,11 +3428,13 @@ use_preset_vocabulary: false
 地灵龛之钥
 地灵微眠
 帝利耶悉
+砥砺之路
 砥砺之证
 迪卢克
 迪洛
 迪玛
 地脉
+地脉差量
 地脉的旧枝
 地脉的枯叶
 地脉的新芽
@@ -3468,6 +3483,7 @@ use_preset_vocabulary: false
 笛瑟
 蒂沙库恩
 地上的万国
+地上之光
 敌神者
 第十位缪斯
 第四降临者
@@ -3510,6 +3526,7 @@ use_preset_vocabulary: false
 第一人称快门
 地涌的回音
 地有多
+地渊古树秘境
 地原胚质
 地狱里摇摆
 低语森林
@@ -3541,6 +3558,8 @@ use_preset_vocabulary: false
 东花坊时雨
 洞鉴
 冬极白星
+冻结
+冻结时间缩短
 动静精明
 冬凌草
 冬凌王
@@ -3763,6 +3782,7 @@ use_preset_vocabulary: false
 杜莎
 渎神大罪
 独生无明
+独生者的移涌
 杜斯塔娅
 渎死之罪
 杜塔
@@ -3986,6 +4006,7 @@ use_preset_vocabulary: false
 防雨
 防御杯
 纺月的夜歌
+防御类料理
 防御力
 防御沙
 防御头
@@ -4241,6 +4262,7 @@ use_preset_vocabulary: false
 枫达奖杯
 风大灵
 枫丹
+枫丹钓鱼协会
 枫丹地灵龛之钥
 枫丹动能工程科学
 枫丹动物寓言集
@@ -4399,6 +4421,7 @@ use_preset_vocabulary: false
 枫香茶雾一室中
 奉向甘泉的沐濯
 奉向霜夜的明光
+奉献骑士
 锋线小队
 风仙亦是仙
 风仙之主
@@ -4441,9 +4464,11 @@ use_preset_vocabulary: false
 风域
 枫原景春
 枫原久通
+风元素
 风元素晶片
 风元素抗性
 风元素伤害
+风元素伤害加成
 枫原万叶
 枫原义庆
 枫原义庆的信
@@ -4520,6 +4545,7 @@ use_preset_vocabulary: false
 粉碎之月
 粉糖青酿
 分汤人
+氛围礼赠
 氛围桩
 分行长
 焚曜千阳
@@ -4680,6 +4706,7 @@ use_preset_vocabulary: false
 复苏岩柱
 复苏之风
 浮溯之珏
+复苏之门
 覆天
 弗提乌斯
 福图赫
@@ -5066,6 +5093,7 @@ use_preset_vocabulary: false
 贡祭炽心的决绝
 贡祭炽心的荣膺
 攻击范围
+攻击类料理
 攻击力
 攻击沙
 攻击伤害
@@ -5188,6 +5216,7 @@ use_preset_vocabulary: false
 广域歼灭
 广域压制风刃
 光与影的戏术
+广域自动化
 光之
 光质
 光之大地
@@ -5297,6 +5326,7 @@ use_preset_vocabulary: false
 鬼话与甜酒
 归火圣日巡礼
 归火圣夜巡礼
+诡境
 龟井宗久
 归寂之庭
 桂澜
@@ -5328,6 +5358,7 @@ use_preset_vocabulary: false
 归于黄沙
 归于山中
 归于一途
+规则之间
 圭璋
 圭璋暝仍不移其晖
 规章问题
@@ -6233,6 +6264,7 @@ use_preset_vocabulary: false
 黄油与猫与供能法则
 晃盅者
 晃盅者琼畟药骰
+荒坠的圣迹
 幻煌
 幻煌至形
 欢呼激流
@@ -6378,6 +6410,7 @@ use_preset_vocabulary: false
 画作
 画作参考的构想
 护持之志
+互动推理剧
 护盾强效
 狐耳玉子
 护法仙众夜叉录
@@ -6399,6 +6432,7 @@ use_preset_vocabulary: false
 回撤
 挥刀的理由
 辉电
+恢复类料理
 辉光
 辉光棱晶
 辉光灵闪
@@ -6576,6 +6610,7 @@ use_preset_vocabulary: false
 霍德望
 活动机关
 活动祈愿
+活动商店
 火队
 火盾
 霍尔雷
@@ -6684,6 +6719,7 @@ use_preset_vocabulary: false
 火元素晶片
 火元素抗性
 火元素伤害
+火元素伤害加成
 火与竞逐的盟地
 货运拖车
 货运中转地
@@ -6797,6 +6833,7 @@ use_preset_vocabulary: false
 坚冰钝角犀
 尖兵协同战法
 坚璧效果
+监测与运算装置
 检偿之敕
 剑禅一如
 鉴查心得
@@ -6836,6 +6873,8 @@ use_preset_vocabulary: false
 降雷之法
 江蓠
 匠理
+降临
+降灵密室
 降临者
 降临者级
 降临之剑
@@ -6845,6 +6884,7 @@ use_preset_vocabulary: false
 降魔护法夜叉
 降魔平妖大圣
 江木
+降神工坊
 将帅兜鍪
 降霜的少女
 将水留给自己
@@ -7020,7 +7060,9 @@ use_preset_vocabulary: false
 角色经验素材
 角色纪念册
 角色培养素材
+角色天赋
 角色天赋素材
+角色突破
 角色突破素材
 角色装扮
 交涉的艺术
@@ -7119,6 +7161,9 @@ use_preset_vocabulary: false
 机巢
 机车女
 吉川
+基础防御力
+基础攻击力
+基础生命值
 基础再牢
 基础增殖生命体
 积存输运
@@ -7240,6 +7285,7 @@ use_preset_vocabulary: false
 捷悟
 街巷伏击
 街巷游侠
+揭晓之处
 婕叶
 孑遗的留迹
 接引大使
@@ -7322,6 +7368,7 @@ use_preset_vocabulary: false
 祭礼大剑
 祭礼弓
 叽里咕噜大作战
+叽里咕噜计算器
 叽里咕噜愿望神灯
 祭礼剑
 鹡鸰
@@ -7580,6 +7627,7 @@ use_preset_vocabulary: false
 烬火炽燃所
 烬火重燃
 集念急救
+纪念品商店
 基尼奇
 基尼奇的交易
 吉尼亚克
@@ -7809,6 +7857,7 @@ use_preset_vocabulary: false
 九略茶馆
 久吕由命
 久美
+旧梦痴缠之故地
 鹫鸟
 臼炮
 臼炮直射
@@ -7966,7 +8015,9 @@ use_preset_vocabulary: false
 卷藏
 涓滴成河
 镌光铭印
+眷顾秘技
 眷顾天地
+眷顾之能
 眷护的和风
 卷积微尘
 眷恋的泠风
@@ -9142,8 +9193,8 @@ use_preset_vocabulary: false
 雷国队
 雷汉
 雷轰电转
-雷火
 雷祸
+雷火
 雷吉
 雷箭
 雷箭丘丘人
@@ -9261,6 +9312,7 @@ use_preset_vocabulary: false
 雷元素抗性
 雷元素扩散
 雷元素伤害
+雷元素伤害加成
 雷云旋聚之处
 雷云黝黝
 雷云之笼
@@ -9300,6 +9352,7 @@ use_preset_vocabulary: false
 冷凝射线
 冷暖的叠加
 冷暖一桌
+冷却缩减
 冷刃
 冷肉拼盘
 冷色摄影律
@@ -9403,6 +9456,7 @@ use_preset_vocabulary: false
 疗愈水球
 疗域镇静剂
 僚佐的才巧
+礼包商城
 立本
 利别科
 离别之贝
@@ -10024,9 +10078,11 @@ use_preset_vocabulary: false
 礼仪玉
 梨园
 梨园宾位
+立圆法
 梨园金鸣
 梨园弦鼓
 璃月
+璃月钓鱼协会
 璃月地灵龛之钥
 璃月风土志
 璃月港
@@ -10103,6 +10159,7 @@ use_preset_vocabulary: false
 龙王之冕
 龙蜥
 龙像的无智核
+龙蜥安眠之穴
 龙蜥特急斯库拉号
 龙蜥研究所
 龙蜥之王
@@ -10426,6 +10483,7 @@ use_preset_vocabulary: false
 绿洲之心
 玛阿威
 玛阿威与幻写灵
+麻痹时间缩短
 玛布妮
 马察科
 马察特利
@@ -10623,6 +10681,7 @@ use_preset_vocabulary: false
 猫猫惊叹
 猫猫秘宝
 猫猫球
+毛毛手套
 牦牦驮兽
 猫咪捕头
 猫咪殿下
@@ -10663,6 +10722,7 @@ use_preset_vocabulary: false
 冒险家之花
 冒险家之友
 冒险就要朝着远方
+冒险类料理
 冒险阅历
 猫型家用互助协调器
 帽檐沙影的轮廓
@@ -10741,6 +10801,7 @@ use_preset_vocabulary: false
 梅尔佐娃
 玫瑰花蕾
 玫瑰晶弹
+玫瑰骑士
 莓果座
 美好的风景
 美好的日子
@@ -10830,6 +10891,7 @@ use_preset_vocabulary: false
 蒙德城
 蒙德城的麻辣传说
 蒙德城的骑士
+蒙德钓鱼协会
 蒙德地灵龛之钥
 蒙德高塔
 蒙德公寓
@@ -11020,6 +11082,7 @@ use_preset_vocabulary: false
 蜜酱胡萝卜煎肉
 弥坚骨
 秘技薄荷酱烤鱼
+秘境
 谜镜
 谧景
 谜境悬兵
@@ -11420,6 +11483,7 @@ use_preset_vocabulary: false
 墨染轻岚间
 墨染书心
 墨染像
+墨染之终
 末日的余波
 末日净化系统
 末日尚未来临
@@ -11435,6 +11499,8 @@ use_preset_vocabulary: false
 魔神级
 魔神任务
 魔神战争
+末世自救型
+魔术工坊
 魔水
 魔术特调
 魔术运变惊奇
@@ -11467,6 +11533,7 @@ use_preset_vocabulary: false
 魔物潮涌
 魔物清剿
 魔物阻截
+魔线
 魔像
 魔像督军
 魔像禁卫
@@ -11635,6 +11702,7 @@ use_preset_vocabulary: false
 纳吉斯
 纳克
 纳克兰
+纳克兰渔家
 纳库尔
 那菈
 娜莱妮
@@ -11691,6 +11759,7 @@ use_preset_vocabulary: false
 纳塔
 娜塔芭
 纳塔博学者
+纳塔钓鱼协会
 纳塔端居
 纳塔队
 纳塔兰提亚
@@ -11833,6 +11902,7 @@ use_preset_vocabulary: false
 凝眸注视
 宁宁
 凝取结晶
+凝取原石
 凝水盛放
 凝停的绮璨明彩
 凝望群星之眼
@@ -11928,6 +11998,7 @@ use_preset_vocabulary: false
 怒目鬼王
 诺艾尔
 挪德卡莱
+挪德卡莱钓鱼协会
 挪德卡莱分团
 挪德卡莱纪念品商店
 挪德卡莱贸易展会
@@ -12188,6 +12259,7 @@ use_preset_vocabulary: false
 片叶苏芳
 片叶苏芳缀银朱
 翩转
+漂浮的回忆
 飘浮灵
 飘浮秘灵
 缥锦
@@ -12302,6 +12374,7 @@ use_preset_vocabulary: false
 迫近的客星
 破尽无明
 破旧的刀镡
+破旧的古屋
 破局矢
 破空白铁小堇瓜
 破空轰动
@@ -12336,6 +12409,7 @@ use_preset_vocabulary: false
 破晓将至
 破晓终奏
 破邪显正
+破邪游艺
 破邪之刃
 破邪之弦镝
 珀西芙
@@ -12863,6 +12937,7 @@ use_preset_vocabulary: false
 清脆回声
 庆典拉炮
 庆典舞台
+庆典游艺
 轻盾
 请多指教哦
 青风结诗
@@ -13386,6 +13461,7 @@ use_preset_vocabulary: false
 染料样品
 燃珀
 燃融
+燃烧
 燃烧的蓝空
 燃烧的太阳
 燃烧队
@@ -13442,6 +13518,7 @@ use_preset_vocabulary: false
 人魂
 人间百态
 人间剧
+人界力
 人聚人散
 人类灭绝之后
 人理
@@ -13518,6 +13595,7 @@ use_preset_vocabulary: false
 荣光之剑
 荣光之刃
 荣归之路向坟茔
+融化
 荣花
 融化队
 荣花竞捷之争
@@ -14012,6 +14090,7 @@ use_preset_vocabulary: false
 闪电灾厄正在生成
 山动了
 善恶的赫瓦雷纳
+山风的荆冕
 山风的尾袋
 山风无色
 尚贝兰
@@ -14020,10 +14099,12 @@ use_preset_vocabulary: false
 商埠的烟炊百味
 商埠地灯
 商船船长
+商店
 商队成员
 山歌悠远
 上风蚀地
 上谷
+伤害增加
 商户
 商华
 尚贾
@@ -14096,6 +14177,7 @@ use_preset_vocabulary: false
 山上之树
 闪闪礼蛋
 闪闪雀雀币
+山深藏圣
 膳食
 膳食均衡餐
 山石杂谈
@@ -14129,6 +14211,7 @@ use_preset_vocabulary: false
 山中好长日
 山中疗养院
 山中雾凇
+山中隐秘之地
 山中之馆
 山中之物
 山主
@@ -14258,6 +14341,7 @@ use_preset_vocabulary: false
 生存专家
 圣殿的一日春秋
 盛典与慧业
+圣地的虚影
 盛放的曙红
 盛放之光
 盛放之花
@@ -14388,11 +14472,14 @@ use_preset_vocabulary: false
 盛意摹刻
 圣仪煟煌随狼行
 圣遗物
+圣遗物强化
 圣遗物套装
+圣遗物突破
 生有双翼
 圣佑之枪
 生于烈焰
 升于陨圮
+生长
 生长碧翡
 生长碧翡断片
 生长碧翡块
@@ -14441,6 +14528,7 @@ use_preset_vocabulary: false
 深境回廊
 蜃景祭场
 蜃境乐园大危机
+深境螺旋
 神鹫座
 神居岛崩炮
 神龛
@@ -14495,6 +14583,7 @@ use_preset_vocabulary: false
 神秘的斗虫强者
 神秘的肉
 神秘的武器碎片箭台
+神秘的遗迹
 神秘的异色结晶石
 神秘祭坛
 神秘摩拉状怀表
@@ -14531,6 +14620,7 @@ use_preset_vocabulary: false
 神奇药剂
 慎取
 深入风龙废墟
+身入烬寂
 深入梦境
 深色木制拱券墙
 神社
@@ -14585,6 +14675,7 @@ use_preset_vocabulary: false
 深渊
 深渊低语
 深渊法师
+深渊法师据点
 深渊法师型射击标靶
 深渊教团
 深渊界门
@@ -14651,12 +14742,14 @@ use_preset_vocabulary: false
 适当增甜
 试胆会的高彩谐趣
 是大逆转
+侍道精进计划
 誓灯
 时雕
 石定
 石定茶桌
 史蒂文森
 史蒂文斯
+使动光的结末
 石墩儿
 失而复得者一同欢喜
 十二弦的泪歌
@@ -14666,6 +14759,7 @@ use_preset_vocabulary: false
 适分
 失芬芳之花
 誓奉常道
+侍风骑士
 世纷鸠羽寻栖枝
 十分完满
 诗歌沉思间
@@ -14698,6 +14792,7 @@ use_preset_vocabulary: false
 时间之执政
 时节
 世界的主人
+世界列表
 世界任务
 世界式
 世界树
@@ -14734,6 +14829,7 @@ use_preset_vocabulary: false
 石榴开怀
 似理转圜
 莳萝
+失落的阿卡狄亚
 失落的歌谱
 失落的苗圃
 失落的曲谱
@@ -14977,6 +15073,7 @@ use_preset_vocabulary: false
 兽肉
 兽肉薄荷卷
 兽肉旋风
+受伤减免
 守时
 受蚀的烬城之主
 守誓枪术
@@ -15009,6 +15106,7 @@ use_preset_vocabulary: false
 狩灾誓锤
 受造之物
 守正之枪
+受治疗加成
 手制胸针
 受祝所缚之印
 刷本
@@ -15103,6 +15201,7 @@ use_preset_vocabulary: false
 霜月藏物箱
 霜月女神
 霜月如故
+霜月圣所
 霜月印磐
 霜月之坊
 霜月之子
@@ -15123,6 +15222,7 @@ use_preset_vocabulary: false
 数春峰
 舒茨
 舒当
+书店
 书抵万金
 束缚过去的镣铐
 曙光车站
@@ -15271,6 +15371,7 @@ use_preset_vocabulary: false
 水元素抗性
 水元素扩散
 水元素伤害
+水元素伤害加成
 水月池
 水月侠行记
 水与风的伙伴
@@ -15282,6 +15383,7 @@ use_preset_vocabulary: false
 水域维护鱼
 水泽荻原
 水长枪
+水之奥秘
 水之国度的斑驳色彩
 水之核
 水之幻形
@@ -15604,6 +15706,7 @@ use_preset_vocabulary: false
 碎果残块
 碎果裂片
 碎果细屑
+燧火降下之地
 碎甲
 碎晶打者
 随尽末到来的毁灭
@@ -15662,6 +15765,7 @@ use_preset_vocabulary: false
 索达古瑟
 索德罕
 索敌
+锁顿的废城
 索尔顿
 索尔涅夫
 索菲亚
@@ -16279,6 +16383,7 @@ use_preset_vocabulary: false
 提可菈
 提克里蒂
 缇拉
+体力上限
 提莉乌娅
 提米
 提莫尔
@@ -16415,6 +16520,7 @@ use_preset_vocabulary: false
 推倒这面墙
 推分算数原理
 褪光的翠尾
+推荐商品
 褪色城堡
 褪色城堡里
 褪色的冰影
@@ -16623,6 +16729,7 @@ use_preset_vocabulary: false
 望泷村
 望楼
 往冥府的安魂歌
+妄念的创痕
 王女执剑记
 王平安
 网破
@@ -16693,6 +16800,7 @@ use_preset_vocabulary: false
 万卷书斋
 婉拒风蚀的聚落
 玩具勋章
+玩具研究所
 万奎洛
 万类博物图鉴
 万雷归葬
@@ -16753,6 +16861,7 @@ use_preset_vocabulary: false
 挽漪的节音
 万用的桌椅
 万用信标
+万有涅槃缚境
 万有铺子
 琬玉
 万众狂欢
@@ -17047,6 +17156,7 @@ use_preset_vocabulary: false
 未兆的封印咒缚
 未至的花序
 未知的圣所
+未知的遗迹
 苇之原
 未知之星
 伪装鲨鲨
@@ -17273,6 +17383,7 @@ use_preset_vocabulary: false
 无垢之花
 无垢之土
 无垢之心
+无光的深都
 无光丝线
 无光涡眼
 无光质块
@@ -17361,6 +17472,7 @@ use_preset_vocabulary: false
 兀里乞忽温
 兀里乞忽温翁哥力
 物理伤害
+物理伤害加成
 无留陀
 无留陀的化身
 乌利亚娜
@@ -17414,17 +17526,21 @@ use_preset_vocabulary: false
 雾切御腰物
 雾切之巴印
 雾切之回光
+武器精炼
 无奇巨斧鱼
 物器流转
 无琴的诱音
+武器强化
 武器强化素材
 舞起升平
+武器突破
 武器突破素材
 乌丘
 五丘丘怎么了
 武器铸造师
 无染复临
 污染菌毯
+污染区的源头
 勿扰沉眠
 武人的红花
 武人的酒杯
@@ -17893,6 +18009,8 @@ use_preset_vocabulary: false
 宵宫
 小攻击
 校官
+效果抵抗
+效果命中
 小孩的笔记
 小貉服
 小貉座
@@ -18111,6 +18229,7 @@ use_preset_vocabulary: false
 邪眼
 协演的歌舞剧
 邪眼的性能
+邪眼工厂
 谢莹
 协议启动
 斜倚在大地之上
@@ -18353,6 +18472,7 @@ use_preset_vocabulary: false
 星兆
 行者之心
 星之归还
+星之力
 星之楔
 星之钥
 星状带棱多用瓶
@@ -18401,6 +18521,7 @@ use_preset_vocabulary: false
 心象倒影
 馨香牵缠
 新鲜之味
+信息交互用人形终端
 辛辛纳图斯
 辛秀
 新雪来客
@@ -18630,6 +18751,7 @@ use_preset_vocabulary: false
 旋翼舞步
 玄月宝箱
 旋云开相
+眩晕时间缩短
 玄玉瑶芳
 玄掷玲珑
 轩瞩
@@ -18799,6 +18921,7 @@ use_preset_vocabulary: false
 须弥
 须弥博学者
 须弥城
+须弥钓鱼协会
 须弥地灵龛之钥
 须弥飞行冠军
 须弥怪物生态调查
@@ -19248,15 +19371,18 @@ use_preset_vocabulary: false
 岩元素晶片
 岩元素抗性
 岩元素伤害
+岩元素伤害加成
 岩渊引路人
 演员佣兵
 焰域的黑金
 魇月
 赝月
+赝月的研究所
 赝月的异端者
 掩月天权
 焰羽谷
 檐宇猫游
+湮于深渊
 湮于淤黑
 严谕正办
 魇语之主
@@ -19277,6 +19403,7 @@ use_preset_vocabulary: false
 岩之印
 焰中不灭花枝
 岩中幽谷
+盐中之谜
 岩种子
 炎昼风物诗
 岩主
@@ -19596,6 +19723,7 @@ use_preset_vocabulary: false
 伊甸之花
 伊蒂莉
 伊迪娅
+移动速度
 移动速度降低
 一斗轰临
 异端的理想乡
@@ -19850,6 +19978,7 @@ use_preset_vocabulary: false
 萦绕种
 影生翼滴
 应声柱
+影蚀的遗伤
 应时惑目之灵
 硬石加固的水井
 应是扫除之日
@@ -19962,7 +20091,9 @@ use_preset_vocabulary: false
 堙没的蓝宝石泪滴
 隐秘规矩
 吟鸣之亭
+隐秘山洞
 隐秘已逝
+隐秘之所
 隐秘踪迹
 洇墨
 因娜
@@ -20019,11 +20150,13 @@ use_preset_vocabulary: false
 夤夜之祝祷
 银影翩然韵盈眸
 吟咏古老的水妖之歌
+吟咏霜月之处
 因由勘破
 吟游诗人
 吟游者之壶
 银原厅
 银月之庭
+隐月之息
 饮羽散红
 隐玉之泉
 银簪
@@ -20341,6 +20474,7 @@ use_preset_vocabulary: false
 悠古的磐岩
 悠古的巫觋歌
 有规
+有归于无
 悠古金面
 悠古弦音
 悠古弦音的残章
@@ -20736,6 +20870,7 @@ use_preset_vocabulary: false
 远驻前哨的生活
 元祖的花灵
 于贝尔
+郁闭的孤垒
 玉璧玉璧
 雨裁
 渔采
@@ -21237,6 +21372,7 @@ use_preset_vocabulary: false
 宇佐
 杂菇荟萃
 杂货
+杂货店
 在不可逆的时间里
 在彩绘群山之
 在此落锚
@@ -21375,6 +21511,7 @@ use_preset_vocabulary: false
 战斗覆盖
 战斗妖精
 战斗意志旗
+绽放
 绽放队
 绽放之月
 斩风之剑
@@ -21589,6 +21726,7 @@ use_preset_vocabulary: false
 正定笔锋
 真葛废都
 正二
+蒸发
 蒸发队
 正法炬书
 正法眼藏
@@ -21600,6 +21738,7 @@ use_preset_vocabulary: false
 整旧如新
 拯救世界的孤独牺牲
 正机之神
+正机之神殿
 正绢六通
 睁开被逸夜合拢的眼睛
 整理后的笔记
@@ -21687,6 +21826,7 @@ use_preset_vocabulary: false
 臻品雕琢
 阵前斧手
 甄强
+珍奇货品
 珍上至珍
 镇山之钉
 真识波
@@ -21785,6 +21925,7 @@ use_preset_vocabulary: false
 至冬
 至冬堡
 至冬堡邸
+至冬钓鱼协会
 至冬宫
 至冬国
 至冬国通史
@@ -21853,6 +21994,7 @@ use_preset_vocabulary: false
 织梦
 稚梦归心
 织梦家
+织梦助益
 直面雷光
 直面前路的勇气
 智明无邪
@@ -22097,6 +22239,7 @@ use_preset_vocabulary: false
 周天运转
 昼想夜梦
 咒咏
+周游百宝
 周游壶灵
 骤雨之月
 周正的判罚
@@ -22178,6 +22321,7 @@ use_preset_vocabulary: false
 坠火山麓
 追缉灵光
 缀锦四分
+追击深渊法师
 坠灭
 坠日斩
 缀饰荧光的裙裾
@@ -22288,6 +22432,7 @@ use_preset_vocabulary: false
 朱漆圆桌
 助燃响核
 主人会谈
+助人连者
 逐日之狼
 烛伞蘑菇
 铸砂勇士
@@ -22442,6 +22587,7 @@ use_preset_vocabulary: false
 自在之风
 兹踬
 自至深处
+自主训练机关
 资助之人
 宗传刀架
 总得喝一杯

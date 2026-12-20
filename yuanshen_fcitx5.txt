@@ -505,6 +505,7 @@
 暗夜英雄	an'ye'ying'xiong	1
 暗夜英雄的不在场证明	an'ye'ying'xiong'de'bu'zai'chang'zheng'ming	1
 暗影重重	an'ying'chong'chong	1
+暗影蠢动之地	an'ying'chun'dong'zhi'di	1
 暗渊之获	an'yuan'zhi'huo	1
 安与玛丽安	an'yu'ma'li'an	1
 暗之外海	an'zhi'wai'hai	1
@@ -868,6 +869,7 @@
 白沙皇	bai'sha'huang	1
 白山的馈赐	bai'shan'de'kui'ci	1
 摆设	bai'she	1
+摆设商店	bai'she'shang'dian	1
 摆设套装图纸	bai'she'tao'zhuang'tu'zhi	1
 摆设图纸	bai'she'tu'zhi	1
 百识	bai'shi	1
@@ -1063,6 +1065,7 @@
 薄红榴璃散千瓣	bo'hong'liu'li'san'qian'ban	1
 薄红蟹	bao'hong'xie	1
 薄红蟹	bo'hong'xie	1
+暴击抗性	bao'ji'kang'xing	1
 暴击率	bao'ji'lv	1
 饱经风雨的竹制围篱	bao'jing'feng'yu'de'zhu'zhi'wei'li	1
 暴击伤害	bao'ji'shang'hai	1
@@ -1207,6 +1210,7 @@
 贝海姆	bei'hai'mu	1
 贝哈姆	bei'ha'mu	1
 被灰烬掩埋的城市	bei'hui'jin'yan'mai'de'cheng'shi	1
+北疆守望	bei'jiang'shou'wang	1
 碑碣的记录	bei'jie'de'ji'lu	1
 北境秘史	bei'jing'mi'shi	1
 北境子民诸世系	bei'jing'zi'min'zhu'shi'ji	1
@@ -1274,6 +1278,7 @@
 备用部件	bei'yong'bu'jian	1
 备用方案	bei'yong'fang'an	1
 备战的兵器工坊	bei'zhan'de'bing'qi'gong'fang	1
+被占领的旧地	bei'zhan'ling'de'jiu'di	1
 北之泪	bei'zhi'lei	1
 杯中遥吟之歌	bei'zhong'yao'yin'zhi'ge	1
 杯装之诗	bei'zhuang'zhi'shi	1
@@ -1541,6 +1546,7 @@
 冰神像	bing'shen'xiang	1
 冰深渊法师	bing'shen'yuan'fa'shi	1
 冰史莱姆	bing'shi'lai'mu	1
+冰蚀霜侵之处	bing'shi'shuang'qin'zhi'chu	1
 冰霜崩破	bing'shuang'beng'po	1
 冰霜精灵	bing'shuang'jing'ling	1
 冰霜骗骗花	bing'shuang'pian'pian'hua	1
@@ -1577,6 +1583,7 @@
 冰元素抗性	bing'yuan'su'kang'xing	1
 冰元素喷罐	bing'yuan'su'pen'guan	1
 冰元素伤害	bing'yuan'su'shang'hai	1
+冰元素伤害加成	bing'yuan'su'shang'hai'jia'cheng	1
 冰原行动情报	bing'yuan'xing'dong'qing'bao	1
 冰渊之心	bing'yuan'zhi'xin	1
 冰与苍星的圣都	bing'yu'cang'xing'de'sheng'dou	1
@@ -2068,6 +2075,7 @@
 苍天清风之翼	cang'tian'qing'feng'zhi'yi	1
 苍铁诘晨树	cang'tie'jie'chen'shu	1
 苍铁平午树	cang'tie'ping'wu'shu	1
+餐馆	can'guan	1
 残光将终	can'guang'jiang'zhong	1
 苍纹角杯	cang'wen'jiao'bei	1
 苍纹角杯	cang'wen'jue'bei	1
@@ -2196,6 +2204,7 @@
 草元素晶片	cao'yuan'su'jing'pian	1
 草元素抗性	cao'yuan'su'kang'xing	1
 草元素伤害	cao'yuan'su'shang'hai	1
+草元素伤害加成	cao'yuan'su'shang'hai'jia'cheng	1
 草之灵蛇	cao'zhi'ling'she	1
 草之灵蛇厄灵	cao'zhi'ling'she'e'ling	1
 草之龙	cao'zhi'long	1
@@ -2473,6 +2482,7 @@
 朝起鹤云	chao'qi'he'yun	1
 朝起鹤云	zhao'qi'he'yun	1
 超燃灯	chao'ran'deng	1
+潮湿	chao'shi	1
 潮湿状态	chao'shi'zhuang'tai	1
 潮水啊	chao'shui'a	1
 朝向所想之路	chao'xiang'suo'xiang'zhi'lu	1
@@ -2547,6 +2557,7 @@
 沉甸甸的干草	chen'dian'dian'de'gan'cao	1
 沉甸甸的干草卷	chen'dian'dian'de'gan'cao'juan	1
 沉底了	chen'di'le	1
+尘封的荒墟	chen'feng'de'huang'xu	1
 晨风拭惬气	chen'feng'shi'qie'qi	1
 晨风之诗	chen'feng'zhi'shi	1
 乘白凤兮翦雾縠	cheng'bai'feng'xi'jian'wu'hu	1
@@ -3266,6 +3277,7 @@
 赐福小屋	ci'fu'xiao'wu	1
 磁化荆棘	ci'hua'jing'ji	1
 慈惠仁心	ci'hui'ren'xin	1
+此间之光	ci'jian'zhi'guang	1
 辞拒杜康吼彩霞	ci'ju'du'kang'hou'cai'xia	1
 此刻与未来	ci'ke'yu'wei'lai	1
 刺葵木	ci'kui'mu	1
@@ -3619,6 +3631,7 @@
 稻妻八重堂	dao'qi'ba'chong'tang	1
 稻妻八重堂	dao'qi'ba'zhong'tang	1
 稻妻城	dao'qi'cheng	1
+稻妻钓鱼协会	dao'qi'diao'yu'xie'hui	1
 稻妻地灵龛之钥	dao'qi'di'ling'kan'zhi'yao	1
 稻妻地灵龛之钥	dao'qi'di'ling'kan'zhi'yue	1
 稻妻工坊	dao'qi'gong'fang	1
@@ -3950,11 +3963,14 @@
 地灵龛之钥	di'ling'kan'zhi'yue	1
 地灵微眠	di'ling'wei'mian	1
 帝利耶悉	di'li'ye'xi	1
+砥砺之路	di'li'zhi'lu	1
 砥砺之证	di'li'zhi'zheng	1
 迪卢克	di'lu'ke	1
 迪洛	di'luo	1
 迪玛	di'ma	1
 地脉	di'mai	1
+地脉差量	di'mai'cha'liang	1
+地脉差量	di'mai'chai'liang	1
 地脉的旧枝	di'mai'de'jiu'zhi	1
 地脉的枯叶	di'mai'de'ku'ye	1
 地脉的新芽	di'mai'de'xin'ya	1
@@ -4004,6 +4020,7 @@
 笛瑟	di'se	1
 蒂沙库恩	di'sha'ku'en	1
 地上的万国	di'shang'de'wan'guo	1
+地上之光	di'shang'zhi'guang	1
 敌神者	di'shen'zhe	1
 第十位缪斯	di'shi'wei'miu'si	1
 第十位缪斯	di'shi'wei'mou'si	1
@@ -4052,6 +4069,7 @@
 第一人称快门	di'yi'ren'cheng'kuai'men	1
 地涌的回音	di'yong'de'hui'yin	1
 地有多	di'you'duo	1
+地渊古树秘境	di'yuan'gu'shu'mi'jing	1
 地原胚质	di'yuan'pei'zhi	1
 地狱里摇摆	di'yu'li'yao'bai	1
 低语森林	di'yu'sen'lin	1
@@ -4085,6 +4103,8 @@
 东花坊时雨	dong'hua'fang'shi'yu	1
 洞鉴	dong'jian	1
 冬极白星	dong'ji'bai'xing	1
+冻结	dong'jie	1
+冻结时间缩短	dong'jie'shi'jian'suo'duan	1
 动静精明	dong'jing'jing'ming	1
 冬凌草	dong'ling'cao	1
 冬凌王	dong'ling'wang	1
@@ -4335,6 +4355,7 @@
 杜莎	du'sha	1
 渎神大罪	du'shen'da'zui	1
 独生无明	du'sheng'wu'ming	1
+独生者的移涌	du'sheng'zhe'de'yi'yong	1
 杜斯塔娅	du'si'ta'ya	1
 渎死之罪	du'si'zhi'zui	1
 杜塔	du'ta	1
@@ -4584,6 +4605,7 @@
 防雨	fang'yu	1
 防御杯	fang'yu'bei	1
 纺月的夜歌	fang'yue'de'ye'ge	1
+防御类料理	fang'yu'lei'liao'li	1
 防御力	fang'yu'li	1
 防御沙	fang'yu'sha	1
 防御头	fang'yu'tou	1
@@ -4851,6 +4873,7 @@
 枫达奖杯	feng'da'jiang'bei	1
 风大灵	feng'da'ling	1
 枫丹	feng'dan	1
+枫丹钓鱼协会	feng'dan'diao'yu'xie'hui	1
 枫丹地灵龛之钥	feng'dan'di'ling'kan'zhi'yao	1
 枫丹地灵龛之钥	feng'dan'di'ling'kan'zhi'yue	1
 枫丹动能工程科学	feng'dan'dong'neng'gong'cheng'ke'xue	1
@@ -5012,6 +5035,7 @@
 枫香茶雾一室中	feng'xiang'cha'wu'yi'shi'zhong	1
 奉向甘泉的沐濯	feng'xiang'gan'quan'de'mu'zhuo	1
 奉向霜夜的明光	feng'xiang'shuang'ye'de'ming'guang	1
+奉献骑士	feng'xian'qi'shi	1
 锋线小队	feng'xian'xiao'dui	1
 风仙亦是仙	feng'xian'yi'shi'xian	1
 风仙之主	feng'xian'zhi'zhu	1
@@ -5054,9 +5078,11 @@
 风域	feng'yu	1
 枫原景春	feng'yuan'jing'chun	1
 枫原久通	feng'yuan'jiu'tong	1
+风元素	feng'yuan'su	1
 风元素晶片	feng'yuan'su'jing'pian	1
 风元素抗性	feng'yuan'su'kang'xing	1
 风元素伤害	feng'yuan'su'shang'hai	1
+风元素伤害加成	feng'yuan'su'shang'hai'jia'cheng	1
 枫原万叶	feng'yuan'wan'ye	1
 枫原义庆	feng'yuan'yi'qing	1
 枫原义庆的信	feng'yuan'yi'qing'de'xin	1
@@ -5135,6 +5161,7 @@
 粉碎之月	fen'sui'zhi'yue	1
 粉糖青酿	fen'tang'qing'niang	1
 分汤人	fen'tang'ren	1
+氛围礼赠	fen'wei'li'zeng	1
 氛围桩	fen'wei'zhuang	1
 分行长	fen'xing'chang	1
 分行长	fen'xing'zhang	1
@@ -5308,6 +5335,7 @@
 复苏岩柱	fu'su'yan'zhu	1
 复苏之风	fu'su'zhi'feng	1
 浮溯之珏	fu'su'zhi'jue	1
+复苏之门	fu'su'zhi'men	1
 覆天	fu'tian	1
 弗提乌斯	fu'ti'wu'si	1
 福图赫	fu'tu'he	1
@@ -5739,6 +5767,7 @@
 贡祭炽心的决绝	gong'ji'chi'xin'de'jue'jue	1
 贡祭炽心的荣膺	gong'ji'chi'xin'de'rong'ying	1
 攻击范围	gong'ji'fan'wei	1
+攻击类料理	gong'ji'lei'liao'li	1
 攻击力	gong'ji'li	1
 攻击沙	gong'ji'sha	1
 攻击伤害	gong'ji'shang'hai	1
@@ -5869,6 +5898,7 @@
 广域歼灭	guang'yu'jian'mie	1
 广域压制风刃	guang'yu'ya'zhi'feng'ren	1
 光与影的戏术	guang'yu'ying'de'xi'shu	1
+广域自动化	guang'yu'zi'dong'hua	1
 光之	guang'zhi	1
 光质	guang'zhi	1
 光之大地	guang'zhi'da'di	1
@@ -6003,6 +6033,7 @@
 鬼话与甜酒	gui'hua'yu'tian'jiu	1
 归火圣日巡礼	gui'huo'sheng'ri'xun'li	1
 归火圣夜巡礼	gui'huo'sheng'ye'xun'li	1
+诡境	gui'jing	1
 龟井宗久	gui'jing'zong'jiu	1
 归寂之庭	gui'ji'zhi'ting	1
 桂澜	gui'lan	1
@@ -6034,6 +6065,7 @@
 归于黄沙	gui'yu'huang'sha	1
 归于山中	gui'yu'shan'zhong	1
 归于一途	gui'yu'yi'tu	1
+规则之间	gui'ze'zhi'jian	1
 圭璋	gui'zhang	1
 圭璋暝仍不移其晖	gui'zhang'ming'reng'bu'yi'qi'hui	1
 规章问题	gui'zhang'wen'ti	1
@@ -7034,6 +7066,7 @@
 黄油与猫与供能法则	huang'you'yu'mao'yu'gong'neng'fa'ze	1
 晃盅者	huang'zhong'zhe	1
 晃盅者琼畟药骰	huang'zhong'zhe'qiong'ce'yao'tou	1
+荒坠的圣迹	huang'zhui'de'sheng'ji	1
 幻煌	huan'huang	1
 幻煌至形	huan'huang'zhi'xing	1
 欢呼激流	huan'hu'ji'liu	1
@@ -7185,6 +7218,7 @@
 画作参考的构想	hua'zuo'can'kao'de'gou'xiang	1
 画作参考的构想	hua'zuo'shen'kao'de'gou'xiang	1
 护持之志	hu'chi'zhi'zhi	1
+互动推理剧	hu'dong'tui'li'ju	1
 护盾强效	hu'dun'qiang'xiao	1
 狐耳玉子	hu'er'yu'zi	1
 护法仙众夜叉录	hu'fa'xian'zhong'ye'cha'lu	1
@@ -7207,6 +7241,7 @@
 回撤	hui'che	1
 挥刀的理由	hui'dao'de'li'you	1
 辉电	hui'dian	1
+恢复类料理	hui'fu'lei'liao'li	1
 辉光	hui'guang	1
 辉光棱晶	hui'guang'leng'jing	1
 辉光灵闪	hui'guang'ling'shan	1
@@ -7396,6 +7431,7 @@
 霍德望	huo'de'wang	1
 活动机关	huo'dong'ji'guan	1
 活动祈愿	huo'dong'qi'yuan	1
+活动商店	huo'dong'shang'dian	1
 火队	huo'dui	1
 火盾	huo'dun	1
 霍尔雷	huo'er'lei	1
@@ -7506,6 +7542,7 @@
 火元素晶片	huo'yuan'su'jing'pian	1
 火元素抗性	huo'yuan'su'kang'xing	1
 火元素伤害	huo'yuan'su'shang'hai	1
+火元素伤害加成	huo'yuan'su'shang'hai'jia'cheng	1
 火与竞逐的盟地	huo'yu'jing'zhu'de'meng'di	1
 货运拖车	huo'yun'tuo'che	1
 货运中转地	huo'yun'zhong'zhuan'di	1
@@ -7612,6 +7649,7 @@
 坚冰钝角犀	jian'bing'dun'jue'xi	1
 尖兵协同战法	jian'bing'xie'tong'zhan'fa	1
 坚璧效果	jian'bi'xiao'guo	1
+监测与运算装置	jian'ce'yu'yun'suan'zhuang'zhi	1
 检偿之敕	jian'chang'zhi'chi	1
 剑禅一如	jian'chan'yi'ru	1
 剑禅一如	jian'shan'yi'ru	1
@@ -7655,11 +7693,14 @@
 降雷之法	jiang'lei'zhi'fa	1
 江蓠	jiang'li	1
 匠理	jiang'li	1
+降临	jiang'lin	1
+降灵密室	jiang'ling'mi'shi	1
 降临者	jiang'lin'zhe	1
 降临者级	jiang'lin'zhe'ji	1
 降临之剑	jiang'lin'zhi'jian	1
 降临之翼	jiang'lin'zhi'yi	1
 江木	jiang'mu	1
+降神工坊	jiang'shen'gong'fang	1
 将帅兜鍪	jiang'shuai'dou'mou	1
 降霜的少女	jiang'shuang'de'shao'nv	1
 将水留给自己	jiang'shui'liu'gei'zi'ji	1
@@ -7862,8 +7903,12 @@
 角色纪念册	jue'se'ji'nian'ce	1
 角色培养素材	jiao'se'pei'yang'su'cai	1
 角色培养素材	jue'se'pei'yang'su'cai	1
+角色天赋	jiao'se'tian'fu	1
+角色天赋	jue'se'tian'fu	1
 角色天赋素材	jiao'se'tian'fu'su'cai	1
 角色天赋素材	jue'se'tian'fu'su'cai	1
+角色突破	jiao'se'tu'po	1
+角色突破	jue'se'tu'po	1
 角色突破素材	jiao'se'tu'po'su'cai	1
 角色突破素材	jue'se'tu'po'su'cai	1
 角色装扮	jiao'se'zhuang'ban	1
@@ -7975,6 +8020,9 @@
 机巢	ji'chao	1
 机车女	ji'che'nv	1
 吉川	ji'chuan	1
+基础防御力	ji'chu'fang'yu'li	1
+基础攻击力	ji'chu'gong'ji'li	1
+基础生命值	ji'chu'sheng'ming'zhi	1
 基础再牢	ji'chu'zai'lao	1
 基础增殖生命体	ji'chu'zeng'zhi'sheng'ming'ti	1
 积攒愿力	ji'cuan'yuan'li	1
@@ -8138,6 +8186,7 @@
 桔香鸭胸肉	jie'xiang'ya'xiong'rou	1
 桔香鸭胸肉	ju'xiang'ya'xiong'rou	1
 街巷游侠	jie'xiang'you'xia	1
+揭晓之处	jie'xiao'zhi'chu	1
 婕叶	jie'ye	1
 孑遗的留迹	jie'yi'de'liu'ji	1
 接引大使	jie'yin'da'shi	1
@@ -8226,6 +8275,7 @@
 祭礼大剑	ji'li'da'jian	1
 祭礼弓	ji'li'gong	1
 叽里咕噜大作战	ji'li'gu'lu'da'zuo'zhan	1
+叽里咕噜计算器	ji'li'gu'lu'ji'suan'qi	1
 叽里咕噜愿望神灯	ji'li'gu'lu'yuan'wang'shen'deng	1
 祭礼剑	ji'li'jian	1
 鹡鸰	ji'ling	1
@@ -8504,6 +8554,7 @@
 烬火重燃	jin'huo'chong'ran	1
 烬火重燃	jin'huo'zhong'ran	1
 集念急救	ji'nian'ji'jiu	1
+纪念品商店	ji'nian'pin'shang'dian	1
 基尼奇	ji'ni'qi	1
 基尼奇的交易	ji'ni'qi'de'jiao'yi	1
 吉尼亚克	ji'ni'ya'ke	1
@@ -8565,9 +8616,11 @@
 今日古华	jin'ri'gu'hua	1
 今日收获	jin'ri'shou'huo	1
 浸入池	jin'ru'chi	1
+进入赤望台	jin'ru'chi'wang'tai	1
 劲锐之月	jin'rui'zhi'yue	1
 禁入射线	jin'ru'she'xian	1
 进入夜雾之门	jin'ru'ye'wu'zhi'men	1
+进入遗迹	jin'ru'yi'ji	1
 金色	jin'se	1
 金色剧团	jin'se'ju'tuan	1
 金色弦丝	jin'se'xian'si	1
@@ -8754,6 +8807,7 @@
 九略茶馆	jiu'lve'cha'guan	1
 久吕由命	jiu'lv'you'ming	1
 久美	jiu'mei	1
+旧梦痴缠之故地	jiu'meng'chi'chan'zhi'gu'di	1
 鹫鸟	jiu'niao	1
 久岐妙	jiu'qi'miao	1
 久岐忍	jiu'qi'ren	1
@@ -8915,7 +8969,9 @@
 卷藏	juan'zang	1
 涓滴成河	juan'di'cheng'he	1
 镌光铭印	juan'guang'ming'yin	1
+眷顾秘技	juan'gu'mi'ji	1
 眷顾天地	juan'gu'tian'di	1
+眷顾之能	juan'gu'zhi'neng	1
 眷护的和风	juan'hu'de'he'feng	1
 卷积微尘	juan'ji'wei'chen	1
 圈圈圆圆	juan'juan'yuan'yuan	1
@@ -10171,8 +10227,8 @@
 雷国队	lei'guo'dui	1
 雷汉	lei'han	1
 雷轰电转	lei'hong'dian'zhuan	1
-雷火	lei'huo	1
 雷祸	lei'huo	1
+雷火	lei'huo	1
 雷吉	lei'ji	1
 雷箭	lei'jian	1
 雷箭丘丘人	lei'jian'qiu'qiu'ren	1
@@ -10282,6 +10338,7 @@
 雷元素抗性	lei'yuan'su'kang'xing	1
 雷元素扩散	lei'yuan'su'kuo'san	1
 雷元素伤害	lei'yuan'su'shang'hai	1
+雷元素伤害加成	lei'yuan'su'shang'hai'jia'cheng	1
 雷云旋聚之处	lei'yun'xuan'ju'zhi'chu	1
 雷云黝黝	lei'yun'you'you	1
 雷云之笼	lei'yun'zhi'long	1
@@ -10337,6 +10394,7 @@
 冷凝射线	leng'ning'she'xian	1
 冷暖的叠加	leng'nuan'de'die'jia	1
 冷暖一桌	leng'nuan'yi'zhuo	1
+冷却缩减	leng'que'suo'jian	1
 冷刃	leng'ren	1
 冷肉拼盘	leng'rou'pin'pan	1
 冷色摄影律	leng'se'she'ying'lv	1
@@ -10471,6 +10529,7 @@
 疗愈水球	liao'yu'shui'qiu	1
 疗域镇静剂	liao'yu'zhen'jing'ji	1
 僚佐的才巧	liao'zuo'de'cai'qiao	1
+礼包商城	li'bao'shang'cheng	1
 立本	li'ben	1
 利别科	li'bie'ke	1
 离别之贝	li'bie'zhi'bei	1
@@ -11137,9 +11196,11 @@
 礼仪玉	li'yi'yu	1
 梨园	li'yuan	1
 梨园宾位	li'yuan'bin'wei	1
+立圆法	li'yuan'fa	1
 梨园金鸣	li'yuan'jin'ming	1
 梨园弦鼓	li'yuan'xian'gu	1
 璃月	li'yue	1
+璃月钓鱼协会	li'yue'diao'yu'xie'hui	1
 璃月地灵龛之钥	li'yue'di'ling'kan'zhi'yao	1
 璃月地灵龛之钥	li'yue'di'ling'kan'zhi'yue	1
 璃月风土志	li'yue'feng'tu'zhi	1
@@ -11223,6 +11284,7 @@
 龙王之冕	long'wang'zhi'mian	1
 龙蜥	long'xi	1
 龙像的无智核	long'xiang'de'wu'zhi'he	1
+龙蜥安眠之穴	long'xi'an'mian'zhi'xue	1
 龙蜥特急斯库拉号	long'xi'te'ji'si'ku'la'hao	1
 龙蜥研究所	long'xi'yan'jiu'suo	1
 龙蜥之王	long'xi'zhi'wang	1
@@ -11598,6 +11660,7 @@
 绿洲之心	lv'zhou'zhi'xin	1
 玛阿威	ma'a'wei	1
 玛阿威与幻写灵	ma'a'wei'yu'huan'xie'ling	1
+麻痹时间缩短	ma'bi'shi'jian'suo'duan	1
 玛布妮	ma'bu'ni	1
 马察科	ma'cha'ke	1
 马察特利	ma'cha'te'li	1
@@ -11808,6 +11871,7 @@
 猫猫惊叹	mao'mao'jing'tan	1
 猫猫秘宝	mao'mao'mi'bao	1
 猫猫球	mao'mao'qiu	1
+毛毛手套	mao'mao'shou'tao	1
 牦牦驮兽	mao'mao'tuo'shou	1
 猫咪捕头	mao'mi'bu'tou	1
 猫咪殿下	mao'mi'dian'xia	1
@@ -11862,6 +11926,7 @@
 冒险家之友	mao'xian'jia'zhi'you	1
 冒险就要朝着远方	mao'xian'jiu'yao'chao'zhe'yuan'fang	1
 冒险就要朝着远方	mao'xian'jiu'yao'zhao'zhe'yuan'fang	1
+冒险类料理	mao'xian'lei'liao'li	1
 冒险阅历	mao'xian'yue'li	1
 猫型家用互助协调器	mao'xing'jia'yong'hu'zhu'xie'diao'qi	1
 猫型家用互助协调器	mao'xing'jia'yong'hu'zhu'xie'tiao'qi	1
@@ -11958,6 +12023,7 @@
 玫瑰花蕾	mei'gui'hua'lei	1
 玫瑰晶弹	mei'gui'jing'dan	1
 玫瑰晶弹	mei'gui'jing'tan	1
+玫瑰骑士	mei'gui'qi'shi	1
 莓果座	mei'guo'zuo	1
 美好的风景	mei'hao'de'feng'jing	1
 美好的日子	mei'hao'de'ri'zi	1
@@ -12049,6 +12115,7 @@
 蒙德城的麻辣传说	meng'de'cheng'de'ma'la'chuan'shuo	1
 蒙德城的麻辣传说	meng'de'cheng'de'ma'la'zhuan'shuo	1
 蒙德城的骑士	meng'de'cheng'de'qi'shi	1
+蒙德钓鱼协会	meng'de'diao'yu'xie'hui	1
 蒙德地灵龛之钥	meng'de'di'ling'kan'zhi'yao	1
 蒙德地灵龛之钥	meng'de'di'ling'kan'zhi'yue	1
 蒙德高塔	meng'de'gao'ta	1
@@ -12255,6 +12322,7 @@
 蜜酱胡萝卜煎肉	mi'jiang'hu'luo'bu'jian'rou	1
 弥坚骨	mi'jian'gu	1
 秘技薄荷酱烤鱼	mi'ji'bo'he'jiang'kao'yu	1
+秘境	mi'jing	1
 谜镜	mi'jing	1
 谧景	mi'jing	1
 谜境悬兵	mi'jing'xuan'bing	1
@@ -12684,6 +12752,7 @@
 墨染轻岚间	mo'ran'qing'lan'jian	1
 墨染书心	mo'ran'shu'xin	1
 墨染像	mo'ran'xiang	1
+墨染之终	mo'ran'zhi'zhong	1
 末日的余波	mo'ri'de'yu'bo	1
 末日净化系统	mo'ri'jing'hua'ji'tong	1
 末日净化系统	mo'ri'jing'hua'xi'tong	1
@@ -12700,6 +12769,8 @@
 魔神级	mo'shen'ji	1
 魔神任务	mo'shen'ren'wu	1
 魔神战争	mo'shen'zhan'zheng	1
+末世自救型	mo'shi'zi'jiu'xing	1
+魔术工坊	mo'shu'gong'fang	1
 魔水	mo'shui	1
 魔术特调	mo'shu'te'diao	1
 魔术特调	mo'shu'te'tiao	1
@@ -12730,6 +12801,7 @@
 魔物潮涌	mo'wu'chao'yong	1
 魔物清剿	mo'wu'qing'jiao	1
 魔物阻截	mo'wu'zu'jie	1
+魔线	mo'xian	1
 魔像	mo'xiang	1
 魔像督军	mo'xiang'du'jun	1
 魔像禁卫	mo'xiang'jin'wei	1
@@ -12906,6 +12978,7 @@
 纳吉斯	na'ji'si	1
 纳克	na'ke	1
 纳克兰	na'ke'lan	1
+纳克兰渔家	na'ke'lan'yu'jia	1
 纳库尔	na'ku'er	1
 那菈	na'la	1
 娜莱妮	na'lai'ni	1
@@ -12964,6 +13037,7 @@
 纳塔	na'ta	1
 娜塔芭	na'ta'ba	1
 纳塔博学者	na'ta'bo'xue'zhe	1
+纳塔钓鱼协会	na'ta'diao'yu'xie'hui	1
 纳塔端居	na'ta'duan'ju	1
 纳塔队	na'ta'dui	1
 纳塔兰提亚	na'ta'lan'ti'ya	1
@@ -13117,6 +13191,7 @@
 凝眸注视	ning'mou'zhu'shi	1
 宁宁	ning'ning	1
 凝取结晶	ning'qu'jie'jing	1
+凝取原石	ning'qu'yuan'shi	1
 凝水盛放	ning'shui'cheng'fang	1
 凝水盛放	ning'shui'sheng'fang	1
 凝停的绮璨明彩	ning'ting'de'qi'can'ming'cai	1
@@ -13219,6 +13294,7 @@
 怒目鬼王	nu'mu'gui'wang	1
 诺艾尔	nuo'ai'er	1
 挪德卡莱	nuo'de'ka'lai	1
+挪德卡莱钓鱼协会	nuo'de'ka'lai'diao'yu'xie'hui	1
 挪德卡莱分团	nuo'de'ka'lai'fen'tuan	1
 挪德卡莱纪念品商店	nuo'de'ka'lai'ji'nian'pin'shang'dian	1
 挪德卡莱贸易展会	nuo'de'ka'lai'mao'yi'zhan'hui	1
@@ -13493,6 +13569,7 @@
 翩转	pian'zhuan	1
 漂泊的异乡人	piao'bo'de'yi'xiang'ren	1
 漂泊的异乡人	piao'po'de'yi'xiang'ren	1
+漂浮的回忆	piao'fu'de'hui'yi	1
 飘浮灵	piao'fu'ling	1
 飘浮秘灵	piao'fu'mi'ling	1
 缥锦	piao'jin	1
@@ -13615,6 +13692,7 @@
 迫近的客星	po'jin'de'ke'xing	1
 破尽无明	po'jin'wu'ming	1
 破旧的刀镡	po'jiu'de'dao'xin	1
+破旧的古屋	po'jiu'de'gu'wu	1
 破局矢	po'ju'shi	1
 破空白铁小堇瓜	po'kong'bai'tie'xiao'jin'gua	1
 破空轰动	po'kong'hong'dong	1
@@ -13649,6 +13727,7 @@
 破晓将至	po'xiao'jiang'zhi	1
 破晓终奏	po'xiao'zhong'zou	1
 破邪显正	po'xie'xian'zheng	1
+破邪游艺	po'xie'you'yi	1
 破邪之刃	po'xie'zhi'ren	1
 破邪之弦镝	po'xie'zhi'xian'di	1
 珀西芙	po'xi'fu	1
@@ -14226,6 +14305,7 @@
 庆典拉炮	qing'dian'la'bao	1
 庆典拉炮	qing'dian'la'pao	1
 庆典舞台	qing'dian'wu'tai	1
+庆典游艺	qing'dian'you'yi	1
 轻盾	qing'dun	1
 请多指教哦	qing'duo'zhi'jiao'o	1
 青风结诗	qing'feng'jie'shi	1
@@ -14784,6 +14864,7 @@
 染料样品	ran'liao'yang'pin	1
 燃珀	ran'po	1
 燃融	ran'rong	1
+燃烧	ran'shao	1
 燃烧的蓝空	ran'shao'de'lan'kong	1
 燃烧的太阳	ran'shao'de'tai'yang	1
 燃烧队	ran'shao'dui	1
@@ -14849,6 +14930,7 @@
 人魂	ren'hun	1
 人间百态	ren'jian'bai'tai	1
 人间剧	ren'jian'ju	1
+人界力	ren'jie'li	1
 人聚人散	ren'ju'ren'san	1
 人类灭绝之后	ren'lei'mie'jue'zhi'hou	1
 人理	ren'li	1
@@ -14933,6 +15015,7 @@
 荣光之剑	rong'guang'zhi'jian	1
 荣光之刃	rong'guang'zhi'ren	1
 荣归之路向坟茔	rong'gui'zhi'lu'xiang'fen'ying	1
+融化	rong'hua	1
 荣花	rong'hua	1
 融化队	rong'hua'dui	1
 荣花竞捷之争	rong'hua'jing'jie'zhi'zheng	1
@@ -15454,6 +15537,7 @@
 山动了	shan'dong'le	1
 善恶的赫瓦雷纳	shan'e'de'he'wa'lei'na	1
 善恶的赫瓦雷纳	shan'wu'de'he'wa'lei'na	1
+山风的荆冕	shan'feng'de'jing'mian	1
 山风的尾袋	shan'feng'de'wei'dai	1
 山风的尾袋	shan'feng'de'yi'dai	1
 山风无色	shan'feng'wu'se	1
@@ -15464,12 +15548,14 @@
 商埠地灯	shang'bu'di'deng	1
 商船船长	shang'chuan'chuan'chang	1
 商船船长	shang'chuan'chuan'zhang	1
+商店	shang'dian	1
 商队成员	shang'dui'cheng'yuan	1
 山歌悠远	shan'ge'you'yuan	1
 上风蚀地	shang'feng'shi'di	1
 上谷	shang'gu	1
 尚贾	shang'gu	1
 尚贾	shang'jia	1
+伤害增加	shang'hai'zeng'jia	1
 商户	shang'hu	1
 商华	shang'hua	1
 赏金浪士	shang'jin'lang'shi	1
@@ -15543,6 +15629,8 @@
 山上之树	shan'shang'zhi'shu	1
 闪闪礼蛋	shan'shan'li'dan	1
 闪闪雀雀币	shan'shan'que'que'bi	1
+山深藏圣	shan'shen'cang'sheng	1
+山深藏圣	shan'shen'zang'sheng	1
 膳食	shan'shi	1
 膳食均衡餐	shan'shi'jun'heng'can	1
 山石杂谈	shan'shi'za'tan	1
@@ -15580,6 +15668,7 @@
 山中好长日	shan'zhong'hao'zhang'ri	1
 山中疗养院	shan'zhong'liao'yang'yuan	1
 山中雾凇	shan'zhong'wu'song	1
+山中隐秘之地	shan'zhong'yin'mi'zhi'di	1
 山中之馆	shan'zhong'zhi'guan	1
 山中之物	shan'zhong'zhi'wu	1
 山主	shan'zhu	1
@@ -15708,6 +15797,8 @@
 生不出的花	sheng'bu'chu'de'hua	1
 圣裁影羽	sheng'cai'ying'yu	1
 圣裁之雷	sheng'cai'zhi'lei	1
+生长	sheng'chang	1
+生长	sheng'zhang	1
 生长碧翡	sheng'chang'bi'fei	1
 生长碧翡	sheng'zhang'bi'fei	1
 生长碧翡断片	sheng'chang'bi'fei'duan'pian	1
@@ -15726,6 +15817,7 @@
 生产用货架	sheng'chan'yong'huo'jia	1
 生存专家	sheng'cun'zhuan'jia	1
 圣殿的一日春秋	sheng'dian'de'yi'ri'chun'qiu	1
+圣地的虚影	sheng'di'de'xu'ying	1
 圣缚	sheng'fu	1
 胜负师放浪记	sheng'fu'shi'fang'lang'ji	1
 笙歌鼎沸	sheng'ge'ding'fei	1
@@ -15846,7 +15938,9 @@
 圣仪灰鸰衒潮	sheng'yi'hui'ling'xuan'chao	1
 圣仪煟煌随狼行	sheng'yi'wei'huang'sui'lang'xing	1
 圣遗物	sheng'yi'wu	1
+圣遗物强化	sheng'yi'wu'qiang'hua	1
 圣遗物套装	sheng'yi'wu'tao'zhuang	1
+圣遗物突破	sheng'yi'wu'tu'po	1
 生有双翼	sheng'you'shuang'yi	1
 圣佑之枪	sheng'you'zhi'qiang	1
 生于烈焰	sheng'yu'lie'yan	1
@@ -15896,6 +15990,7 @@
 蜃景祭场	shen'jing'ji'chang	1
 蜃境乐园大危机	shen'jing'le'yuan'da'wei'ji	1
 蜃境乐园大危机	shen'jing'yue'yuan'da'wei'ji	1
+深境螺旋	shen'jing'luo'xuan	1
 神鹫座	shen'jiu'zuo	1
 神居岛崩炮	shen'ju'dao'beng'bao	1
 神居岛崩炮	shen'ju'dao'beng'pao	1
@@ -15957,6 +16052,7 @@
 神秘的斗虫强者	shen'mi'de'dou'chong'qiang'zhe	1
 神秘的肉	shen'mi'de'rou	1
 神秘的武器碎片箭台	shen'mi'de'wu'qi'sui'pian'jian'tai	1
+神秘的遗迹	shen'mi'de'yi'ji	1
 神秘的异色结晶石	shen'mi'de'yi'se'jie'jing'shi	1
 神秘祭坛	shen'mi'ji'tan	1
 神秘摩拉状怀表	shen'mi'mo'la'zhuang'huai'biao	1
@@ -15995,6 +16091,7 @@
 神奇药剂	shen'qi'yao'ji	1
 慎取	shen'qu	1
 深入风龙废墟	shen'ru'feng'long'fei'xu	1
+身入烬寂	shen'ru'jin'ji	1
 深入梦境	shen'ru'meng'jing	1
 深色木制拱券墙	shen'se'mu'zhi'gong'quan'qiang	1
 神社	shen'she	1
@@ -16054,6 +16151,7 @@
 深渊	shen'yuan	1
 深渊低语	shen'yuan'di'yu	1
 深渊法师	shen'yuan'fa'shi	1
+深渊法师据点	shen'yuan'fa'shi'ju'dian	1
 深渊法师型射击标靶	shen'yuan'fa'shi'xing'she'ji'biao'ba	1
 深渊教团	shen'yuan'jiao'tuan	1
 深渊界门	shen'yuan'jie'men	1
@@ -16125,12 +16223,14 @@
 适当增甜	shi'dang'zeng'tian	1
 试胆会的高彩谐趣	shi'dan'hui'de'gao'cai'xie'qu	1
 是大逆转	shi'da'ni'zhuan	1
+侍道精进计划	shi'dao'jing'jin'ji'hua	1
 誓灯	shi'deng	1
 时雕	shi'diao	1
 石定	shi'ding	1
 石定茶桌	shi'ding'cha'zhuo	1
 史蒂文森	shi'di'wen'sen	1
 史蒂文斯	shi'di'wen'si	1
+使动光的结末	shi'dong'guang'de'jie'mo	1
 石墩儿	shi'dun'er	1
 失而复得者一同欢喜	shi'er'fu'de'zhe'yi'tong'huan'xi	1
 十二弦的泪歌	shi'er'xian'de'lei'ge	1
@@ -16141,6 +16241,7 @@
 适分	shi'fen	1
 失芬芳之花	shi'fen'fang'zhi'hua	1
 誓奉常道	shi'feng'chang'dao	1
+侍风骑士	shi'feng'qi'shi	1
 世纷鸠羽寻栖枝	shi'fen'jiu'yu'xun'qi'zhi	1
 十分完满	shi'fen'wan'man	1
 诗歌沉思间	shi'ge'chen'si'jian	1
@@ -16175,6 +16276,7 @@
 视觉聚焦	shi'jue'ju'jiao	1
 时节	shi'jie	1
 世界的主人	shi'jie'de'zhu'ren	1
+世界列表	shi'jie'lie'biao	1
 世界任务	shi'jie'ren'wu	1
 世界式	shi'jie'shi	1
 世界树	shi'jie'shu	1
@@ -16211,6 +16313,7 @@
 十六倍曼陀草	shi'liu'bei'man'tuo'cao	1
 石榴开怀	shi'liu'kai'huai	1
 莳萝	shi'luo	1
+失落的阿卡狄亚	shi'luo'de'a'ka'di'ya	1
 失落的歌谱	shi'luo'de'ge'pu	1
 失落的苗圃	shi'luo'de'miao'pu	1
 失落的曲谱	shi'luo'de'qu'pu	1
@@ -16468,6 +16571,7 @@
 兽肉	shou'rou	1
 兽肉薄荷卷	shou'rou'bo'he'juan	1
 兽肉旋风	shou'rou'xuan'feng	1
+受伤减免	shou'shang'jian'mian	1
 守时	shou'shi	1
 受蚀的烬城之主	shou'shi'de'jin'cheng'zhi'zhu	1
 守誓枪术	shou'shi'qiang'shu	1
@@ -16506,6 +16610,7 @@
 狩灾誓锤	shou'zai'shi'chui	1
 受造之物	shou'zao'zhi'wu	1
 守正之枪	shou'zheng'zhi'qiang	1
+受治疗加成	shou'zhi'liao'jia'cheng	1
 手制胸针	shou'zhi'xiong'zhen	1
 受祝所缚之印	shou'zhu'suo'fu'zhi'yin	1
 刷本	shua'ben	1
@@ -16617,6 +16722,7 @@
 霜月藏物箱	shuang'yue'zang'wu'xiang	1
 霜月女神	shuang'yue'nv'shen	1
 霜月如故	shuang'yue'ru'gu	1
+霜月圣所	shuang'yue'sheng'suo	1
 霜月印磐	shuang'yue'yin'pan	1
 霜月之坊	shuang'yue'zhi'fang	1
 霜月之子	shuang'yue'zhi'zi	1
@@ -16633,6 +16739,7 @@
 数春峰	shu'chun'feng	1
 舒茨	shu'ci	1
 舒当	shu'dang	1
+书店	shu'dian	1
 书抵万金	shu'di'wan'jin	1
 束缚过去的镣铐	shu'fu'guo'qu'de'liao'kao	1
 曙光车站	shu'guang'che'zhan	1
@@ -16787,6 +16894,7 @@
 水元素抗性	shui'yuan'su'kang'xing	1
 水元素扩散	shui'yuan'su'kuo'san	1
 水元素伤害	shui'yuan'su'shang'hai	1
+水元素伤害加成	shui'yuan'su'shang'hai'jia'cheng	1
 水月池	shui'yue'chi	1
 水月侠行记	shui'yue'xia'xing'ji	1
 水与风的伙伴	shui'yu'feng'de'huo'ban	1
@@ -16797,6 +16905,7 @@
 水与土之眼	shui'yu'tu'zhi'yan	1
 水域维护鱼	shui'yu'wei'hu'yu	1
 水泽荻原	shui'ze'di'yuan	1
+水之奥秘	shui'zhi'ao'mi	1
 水之国度的斑驳色彩	shui'zhi'guo'du'de'ban'bo'se'cai	1
 水之国度的斑驳色彩	shui'zhi'guo'duo'de'ban'bo'se'cai	1
 水之核	shui'zhi'he	1
@@ -17136,6 +17245,7 @@
 碎果残块	sui'guo'can'kuai	1
 碎果裂片	sui'guo'lie'pian	1
 碎果细屑	sui'guo'xi'xie	1
+燧火降下之地	sui'huo'jiang'xia'zhi'di	1
 碎甲	sui'jia	1
 碎晶打者	sui'jing'da'zhe	1
 随尽末到来的毁灭	sui'jin'mo'dao'lai'de'hui'mie	1
@@ -17201,6 +17311,7 @@
 索达古瑟	suo'da'gu'se	1
 索德罕	suo'de'han	1
 索敌	suo'di	1
+锁顿的废城	suo'dun'de'fei'cheng	1
 索尔顿	suo'er'dun	1
 索尔涅夫	suo'er'nie'fu	1
 索菲亚	suo'fei'ya	1
@@ -17866,6 +17977,7 @@
 提可菈	ti'ke'la	1
 提克里蒂	ti'ke'li'di	1
 缇拉	ti'la	1
+体力上限	ti'li'shang'xian	1
 提莉乌娅	ti'li'wu'ya	1
 提米	ti'mi	1
 提莫尔	ti'mo'er	1
@@ -18009,6 +18121,7 @@
 推分算数原理	tui'fen'suan'shu'yuan'li	1
 褪光的翠尾	tui'guang'de'cui'wei	1
 褪光的翠尾	tui'guang'de'cui'yi	1
+推荐商品	tui'jian'shang'pin	1
 褪色城堡	tui'se'cheng'bao	1
 褪色城堡里	tui'se'cheng'bao'li	1
 褪色的冰影	tui'se'de'bing'ying	1
@@ -18225,6 +18338,7 @@
 望泷村	wang'long'cun	1
 望楼	wang'lou	1
 往冥府的安魂歌	wang'ming'fu'de'an'hun'ge	1
+妄念的创痕	wang'nian'de'chuang'hen	1
 王女执剑记	wang'nv'zhi'jian'ji	1
 王平安	wang'ping'an	1
 网破	wang'po	1
@@ -18301,6 +18415,7 @@
 万卷书斋	wan'juan'shu'zhai	1
 婉拒风蚀的聚落	wan'ju'feng'shi'de'ju'luo	1
 玩具勋章	wan'ju'xun'zhang	1
+玩具研究所	wan'ju'yan'jiu'suo	1
 万奎洛	wan'kui'luo	1
 万类博物图鉴	wan'lei'bo'wu'tu'jian	1
 万雷归葬	wan'lei'gui'zang	1
@@ -18363,6 +18478,7 @@
 挽漪的节音	wan'yi'de'jie'yin	1
 万用的桌椅	wan'yong'de'zhuo'yi	1
 万用信标	wan'yong'xin'biao	1
+万有涅槃缚境	wan'you'nie'pan'fu'jing	1
 万有铺子	wan'you'pu'zi	1
 琬玉	wan'yu	1
 万众狂欢	wan'zhong'kuang'huan	1
@@ -18682,6 +18798,7 @@
 未兆的封印咒缚	wei'zhao'de'feng'yin'zhou'fu	1
 未至的花序	wei'zhi'de'hua'xu	1
 未知的圣所	wei'zhi'de'sheng'suo	1
+未知的遗迹	wei'zhi'de'yi'ji	1
 苇之原	wei'zhi'yuan	1
 未知之星	wei'zhi'zhi'xing	1
 伪装鲨鲨	wei'zhuang'sha'sha	1
@@ -18933,6 +19050,7 @@
 无垢之花	wu'gou'zhi'hua	1
 无垢之土	wu'gou'zhi'tu	1
 无垢之心	wu'gou'zhi'xin	1
+无光的深都	wu'guang'de'shen'dou	1
 无光丝线	wu'guang'si'xian	1
 无光涡眼	wu'guang'wo'yan	1
 无光质块	wu'guang'zhi'kuai	1
@@ -19029,6 +19147,7 @@
 兀里乞忽温	wu'li'qi'hu'wen	1
 兀里乞忽温翁哥力	wu'li'qi'hu'wen'weng'ge'li	1
 物理伤害	wu'li'shang'hai	1
+物理伤害加成	wu'li'shang'hai'jia'cheng	1
 无留陀	wu'liu'tuo	1
 无留陀的化身	wu'liu'tuo'de'hua'shen	1
 乌利亚娜	wu'li'ya'na	1
@@ -19084,17 +19203,21 @@
 雾切御腰物	wu'qie'yu'yao'wu	1
 雾切之巴印	wu'qie'zhi'ba'yin	1
 雾切之回光	wu'qie'zhi'hui'guang	1
+武器精炼	wu'qi'jing'lian	1
 无奇巨斧鱼	wu'qi'ju'fu'yu	1
 物器流转	wu'qi'liu'zhuan	1
 无琴的诱音	wu'qin'de'you'yin	1
+武器强化	wu'qi'qiang'hua	1
 武器强化素材	wu'qi'qiang'hua'su'cai	1
 舞起升平	wu'qi'sheng'ping	1
+武器突破	wu'qi'tu'po	1
 武器突破素材	wu'qi'tu'po'su'cai	1
 乌丘	wu'qiu	1
 五丘丘怎么了	wu'qiu'qiu'zen'me'le	1
 武器铸造师	wu'qi'zhu'zao'shi	1
 无染复临	wu'ran'fu'lin	1
 污染菌毯	wu'ran'jun'tan	1
+污染区的源头	wu'ran'qu'de'yuan'tou	1
 勿扰沉眠	wu'rao'chen'mian	1
 武人的红花	wu'ren'de'hong'hua	1
 武人的酒杯	wu'ren'de'jiu'bei	1
@@ -19577,6 +19700,8 @@
 啸风之马	xiao'feng'zhi'ma	1
 宵宫	xiao'gong	1
 小攻击	xiao'gong'ji	1
+效果抵抗	xiao'guo'di'kang	1
+效果命中	xiao'guo'ming'zhong	1
 小孩的笔记	xiao'hai'de'bi'ji	1
 小貉服	xiao'hao'fu	1
 小貉服	xiao'he'fu	1
@@ -19837,6 +19962,7 @@
 邪眼	xie'yan	1
 协演的歌舞剧	xie'yan'de'ge'wu'ju	1
 邪眼的性能	xie'yan'de'xing'neng	1
+邪眼工厂	xie'yan'gong'chang	1
 谢莹	xie'ying	1
 协议启动	xie'yi'qi'dong	1
 斜倚在大地之上	xie'yi'zai'da'di'zhi'shang	1
@@ -20102,6 +20228,7 @@
 行者之心	xing'zhe'zhi'xin	1
 星之归还	xing'zhi'gui'hai	1
 星之归还	xing'zhi'gui'huan	1
+星之力	xing'zhi'li	1
 星之楔	xing'zhi'xie	1
 星之钥	xing'zhi'yao	1
 星之钥	xing'zhi'yue	1
@@ -20155,6 +20282,7 @@
 心象倒影	xin'xiang'dao'ying	1
 馨香牵缠	xin'xiang'qian'chan	1
 新鲜之味	xin'xian'zhi'wei	1
+信息交互用人形终端	xin'xi'jiao'hu'yong'ren'xing'zhong'duan	1
 辛辛纳图斯	xin'xin'na'tu'si	1
 辛秀	xin'xiu	1
 新雪来客	xin'xue'lai'ke	1
@@ -20396,6 +20524,7 @@
 旋翼舞步	xuan'yi'wu'bu	1
 玄月宝箱	xuan'yue'bao'xiang	1
 旋云开相	xuan'yun'kai'xiang	1
+眩晕时间缩短	xuan'yun'shi'jian'suo'duan	1
 玄玉瑶芳	xuan'yu'yao'fang	1
 玄掷玲珑	xuan'zhi'ling'long	1
 轩瞩	xuan'zhu	1
@@ -20556,6 +20685,7 @@
 须弥	xu'mi	1
 须弥博学者	xu'mi'bo'xue'zhe	1
 须弥城	xu'mi'cheng	1
+须弥钓鱼协会	xu'mi'diao'yu'xie'hui	1
 须弥地灵龛之钥	xu'mi'di'ling'kan'zhi'yao	1
 须弥地灵龛之钥	xu'mi'di'ling'kan'zhi'yue	1
 须弥飞行冠军	xu'mi'fei'xing'guan'jun	1
@@ -21035,15 +21165,18 @@
 岩元素晶片	yan'yuan'su'jing'pian	1
 岩元素抗性	yan'yuan'su'kang'xing	1
 岩元素伤害	yan'yuan'su'shang'hai	1
+岩元素伤害加成	yan'yuan'su'shang'hai'jia'cheng	1
 岩渊引路人	yan'yuan'yin'lu'ren	1
 演员佣兵	yan'yuan'yong'bing	1
 焰域的黑金	yan'yu'de'hei'jin	1
 魇月	yan'yue	1
 赝月	yan'yue	1
+赝月的研究所	yan'yue'de'yan'jiu'suo	1
 赝月的异端者	yan'yue'de'yi'duan'zhe	1
 掩月天权	yan'yue'tian'quan	1
 焰羽谷	yan'yu'gu	1
 檐宇猫游	yan'yu'mao'you	1
+湮于深渊	yan'yu'shen'yuan	1
 湮于淤黑	yan'yu'yu'hei	1
 严谕正办	yan'yu'zheng'ban	1
 魇语之主	yan'yu'zhi'zhu	1
@@ -21063,6 +21196,7 @@
 岩之印	yan'zhi'yin	1
 焰中不灭花枝	yan'zhong'bu'mie'hua'zhi	1
 岩中幽谷	yan'zhong'you'gu	1
+盐中之谜	yan'zhong'zhi'mi	1
 岩种子	yan'zhong'zi	1
 炎昼风物诗	yan'zhou'feng'wu'shi	1
 岩主	yan'zhu	1
@@ -21403,6 +21537,8 @@
 伊甸之花	yi'dian'zhi'hua	1
 伊蒂莉	yi'di'li	1
 伊迪娅	yi'di'ya	1
+移动速度	yi'dong'su'du	1
+移动速度	yi'dong'su'duo	1
 移动速度降低	yi'dong'su'du'jiang'di	1
 移动速度降低	yi'dong'su'duo'jiang'di	1
 一斗轰临	yi'dou'hong'lin	1
@@ -21671,6 +21807,7 @@
 萦绕种	ying'rao'zhong	1
 影生翼滴	ying'sheng'yi'di	1
 应声柱	ying'sheng'zhu	1
+影蚀的遗伤	ying'shi'de'yi'shang	1
 应时惑目之灵	ying'shi'huo'mu'zhi'ling	1
 硬石加固的水井	ying'shi'jia'gu'de'shui'jing	1
 应是扫除之日	ying'shi'sao'chu'zhi'ri	1
@@ -21796,7 +21933,9 @@
 堙没的蓝宝石泪滴	yin'mei'de'lan'bao'shi'lei'di	1
 隐秘规矩	yin'mi'gui'ju	1
 吟鸣之亭	yin'ming'zhi'ting	1
+隐秘山洞	yin'mi'shan'dong	1
 隐秘已逝	yin'mi'yi'shi	1
+隐秘之所	yin'mi'zhi'suo	1
 隐秘踪迹	yin'mi'zong'ji	1
 洇墨	yin'mo	1
 因娜	yin'na	1
@@ -21862,11 +22001,13 @@
 夤夜之祝祷	yin'ye'zhi'zhu'dao	1
 银影翩然韵盈眸	yin'ying'pian'ran'yun'ying'mou	1
 吟咏古老的水妖之歌	yin'yong'gu'lao'de'shui'yao'zhi'ge	1
+吟咏霜月之处	yin'yong'shuang'yue'zhi'chu	1
 因由勘破	yin'you'kan'po	1
 吟游诗人	yin'you'shi'ren	1
 吟游者之壶	yin'you'zhe'zhi'hu	1
 银原厅	yin'yuan'ting	1
 银月之庭	yin'yue'zhi'ting	1
+隐月之息	yin'yue'zhi'xi	1
 饮羽散红	yin'yu'san'hong	1
 隐玉之泉	yin'yu'zhi'quan	1
 银簪	yin'zan	1
@@ -22198,6 +22339,7 @@
 悠古的磐岩	you'gu'de'pan'yan	1
 悠古的巫觋歌	you'gu'de'wu'xi'ge	1
 有规	you'gui	1
+有归于无	you'gui'yu'wu	1
 悠古金面	you'gu'jin'mian	1
 悠古弦音	you'gu'xian'yin	1
 悠古弦音的残章	you'gu'xian'yin'de'can'zhang	1
@@ -22620,6 +22762,7 @@
 远驻前哨的生活	yuan'zhu'qian'shao'de'sheng'huo	1
 元祖的花灵	yuan'zu'de'hua'ling	1
 于贝尔	yu'bei'er	1
+郁闭的孤垒	yu'bi'de'gu'lei	1
 玉璧玉璧	yu'bi'yu'bi	1
 雨裁	yu'cai	1
 渔采	yu'cai	1
@@ -23154,6 +23297,7 @@
 宇佐	yu'zuo	1
 杂菇荟萃	za'gu'hui'cui	1
 杂货	za'huo	1
+杂货店	za'huo'dian	1
 在不可逆的时间里	zai'bu'ke'ni'de'shi'jian'li	1
 在彩绘群山之	zai'cai'hui'qun'shan'zhi	1
 在此落锚	zai'ci'luo'mao	1
@@ -23294,6 +23438,7 @@
 战斗覆盖	zhan'dou'fu'gai	1
 战斗妖精	zhan'dou'yao'jing	1
 战斗意志旗	zhan'dou'yi'zhi'qi	1
+绽放	zhan'fang	1
 绽放队	zhan'fang'dui	1
 绽放之月	zhan'fang'zhi'yue	1
 斩风之剑	zhan'feng'zhi'jian	1
@@ -23495,6 +23640,7 @@
 正定笔锋	zheng'ding'bi'feng	1
 真葛废都	zhen'ge'fei'dou	1
 正二	zheng'er	1
+蒸发	zheng'fa	1
 蒸发队	zheng'fa'dui	1
 正法炬书	zheng'fa'ju'shu	1
 正法眼藏	zheng'fa'yan'cang	1
@@ -23507,6 +23653,7 @@
 整旧如新	zheng'jiu'ru'xin	1
 拯救世界的孤独牺牲	zheng'jiu'shi'jie'de'gu'du'xi'sheng	1
 正机之神	zheng'ji'zhi'shen	1
+正机之神殿	zheng'ji'zhi'shen'dian	1
 正绢六通	zheng'juan'liu'tong	1
 睁开被逸夜合拢的眼睛	zheng'kai'bei'yi'ye'he'long'de'yan'jing	1
 整理后的笔记	zheng'li'hou'de'bi'ji	1
@@ -23601,6 +23748,7 @@
 臻品雕琢	zhen'pin'diao'zuo	1
 阵前斧手	zhen'qian'fu'shou	1
 甄强	zhen'qiang	1
+珍奇货品	zhen'qi'huo'pin	1
 珍上至珍	zhen'shang'zhi'zhen	1
 镇山之钉	zhen'shan'zhi'ding	1
 真识波	zhen'shi'bo	1
@@ -23703,6 +23851,7 @@
 至冬	zhi'dong	1
 至冬堡	zhi'dong'bao	1
 至冬堡邸	zhi'dong'bao'di	1
+至冬钓鱼协会	zhi'dong'diao'yu'xie'hui	1
 至冬宫	zhi'dong'gong	1
 至冬国	zhi'dong'guo	1
 至冬国通史	zhi'dong'guo'tong'shi	1
@@ -23774,6 +23923,7 @@
 织梦	zhi'meng	1
 稚梦归心	zhi'meng'gui'xin	1
 织梦家	zhi'meng'jia	1
+织梦助益	zhi'meng'zhu'yi	1
 直面雷光	zhi'mian'lei'guang	1
 直面前路的勇气	zhi'mian'qian'lu'de'yong'qi	1
 智明无邪	zhi'ming'wu'xie	1
@@ -23996,6 +24146,7 @@
 周天运转	zhou'tian'yun'zhuan	1
 昼想夜梦	zhou'xiang'ye'meng	1
 咒咏	zhou'yong	1
+周游百宝	zhou'you'bai'bao	1
 周游壶灵	zhou'you'hu'ling	1
 骤雨之月	zhou'yu'zhi'yue	1
 周正的判罚	zhou'zheng'de'pan'fa	1
@@ -24084,6 +24235,7 @@
 坠火山麓	zhui'huo'shan'lu	1
 追缉灵光	zhui'ji'ling'guang	1
 缀锦四分	zhui'jin'si'fen	1
+追击深渊法师	zhui'ji'shen'yuan'fa'shi	1
 坠灭	zhui'mie	1
 坠日斩	zhui'ri'zhan	1
 缀饰荧光的裙裾	zhui'shi'ying'guang'de'qun'ju	1
@@ -24204,6 +24356,7 @@
 朱漆圆桌	zhu'qi'yuan'zhuo	1
 助燃响核	zhu'ran'xiang'he	1
 主人会谈	zhu'ren'hui'tan	1
+助人连者	zhu'ren'lian'zhe	1
 逐日之狼	zhu'ri'zhi'lang	1
 烛伞蘑菇	zhu'san'mo'gu	1
 铸砂勇士	zhu'sha'yong'shi	1
@@ -24370,6 +24523,7 @@
 自在之风	zi'zai'zhi'feng	1
 兹踬	zi'zhi	1
 自至深处	zi'zhi'shen'chu	1
+自主训练机关	zi'zhu'xun'lian'ji'guan	1
 资助之人	zi'zhu'zhi'ren	1
 宗传刀架	zong'chuan'dao'jia	1
 宗传刀架	zong'zhuan'dao'jia	1
